@@ -81,10 +81,12 @@ Stored in the **first** trailing field (`contents flags value`). All faces of a 
   - Test live in console via `sky <name>`. Kingpin ignores Quake 2's `skyrotate` and `skyaxis`.
 - `"episode"`: Controls script directory lookup & Pawn-o-matic inventory; leave blank for custom standalone maps.
 - `"fogdensity"` / `"fogval"` (OpenGL) and `"fogdensity2"` / `"fogval2"` (3dfx — typically half density, 15% less red):
-  - Standard example: `"fogdensity" "0.00025"`, `"fogval" "0.30 0.30 0.35"`, `"fogdensity2" "0.000125"`, `"fogval2" "0.25 0.30 0.35"`.
+  - **Essential on open outdoor/harbor/city vistas:** Retail SP maps (`sr1`, `sy1`, `sy2`, `pv_1`, `steel1`, `ty1`, `rc1`) almost all set world fog so distant skylines fade naturally into night haze and large bodies of water never abruptly expose hard skybox walls.
+  - Standard example (`sr1`): `"fogdensity" "0.00025"`, `"fogval" "0.30 0.30 0.35"`, `"fogdensity2" "0.000125"`, `"fogval2" "0.25 0.30 0.35"`.
+  - Harbor / docks (`sy1`/`sy2`): `"fogdensity" "0.001"`–`"0.0015"`, `"fogval" "0.17 0.15 0.12"`, `"fogdensity2" "0.00055"`, `"fogval2" "0.20 0.18 0.16"`.
   - Steeltown (`steel1`) example: `"fogdensity" "0.00018"`, `"fogval" "0.70 0.28 0.16"`, `"fogdensity2" "0.00030"`, `"fogval2" "0.35 0.14 0.08"`.
 - `"sounds"`: Looping CD track (`2`–`4` vocal Checkmate / 16 Men / Lightning Strikes; `5`–`7` instrumental combat / city / boss; blank = none).
-- `"message"`: Level title printed on load (`\n` inserts line break; community convention puts author name on line 2).
+- `"message"`: Level title printed on load. Format as `"Map Title\nAuthorName"` using the **two-character `\n` escape** (`ED_NewString` converts `\n` to a newline) — **never** embed a raw OS CR+LF newline inside the quotes (a raw `\r` overwrites line 1 in the console so only the author line prints!). In singleplayer, `SV_WriteServerFile` formats `"ENTERING %s"` into a fixed `char comment[32]` buffer, so keeping `"message"` `<= 22` bytes avoids `Com_sprintf: overflow of N in 32` autosave warnings.
 - `"_dirt" "1"` (ericw AO) and `"_bouncestyled" "0"` (prevent FPS drop in Kingpin).
 
 ### Map Filename Conventions
@@ -116,6 +118,7 @@ Stored in the **first** trailing field (`contents flags value`). All faces of a 
   `width = (extent_s / 16) + 1`, `height = (extent_t / 16) + 1`, **`width * height <= 867`**.
   Exceeding `867` triggers **`Error: Bad s_blocklights size`** at load time. Split huge faces or increase texture scale (`qbsp -subdivide 240` also breaks world faces above 240 texels).
 - **Entity key/value token limit:** Each quoted key or quoted value in entity text must be **`<= 127` bytes** (`COM_Parse` buffer).
+- **Center-screen message line cap (`SCR_DrawCenterString`):** Kingpin does **not** word-wrap center-screen text (`centerprintf` / trigger `"message"`). Each line is hard-clipped at **40 characters** in stock Kingpin 1.21 (**64 characters** in KPX) and all remaining characters up to `\n` are silently dropped! Always insert explicit `\n` line breaks every **`<= 38` characters** whenever center-screen text is used.
 - **View clipping planes:** Stock OpenGL renderer clips at **near = `4` units** and **far = `4,096` units** along the view axis (`softMapBounds` in TrenchBroom: `±4096`).
 - **Sky clipping polygon limit:** Keep sky face vertex count `<= 62` after clipping (`> 64` can overflow the temporary sky vertex buffer).
 - **Lightflare & dynamic model light limits:** Max **`127` flares** (`lightflare` / `FLARE`) and max **`512` directional model lights** (`junior` + `DYNAMIC` `light`).

@@ -1,0 +1,63 @@
+// Game: Kingpin
+// Format: Quake2 (Valve)
+// Prefab: All 5 Vanilla-DM-Safe Stock 3D Light Fixture Models Kit (DM Safe)
+// Category: lighting
+// Origin: floor center; displays all 5 retail 3D light entities that survive vanilla deathmatch 1 AND cast ericw lightmaps:
+// light_sconce (with flare), light_bulb, light_deco_sconce, light_pendant, and light_chandelier.
+{
+"classname" "worldspawn"
+"Version" "220"
+{
+( -160 0 128 ) ( -160 8 128 ) ( 160 8 128 ) bricks/b_rc_v4 [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 134217728 1048576 0
+( -160 8 0 ) ( -160 0 0 ) ( 160 0 0 ) bricks/b_rc_v4 [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 134217728 1048576 0
+( -160 8 128 ) ( -160 8 0 ) ( 160 8 0 ) bricks/b_rc_v4 [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 134217728 1048576 0
+( 160 0 128 ) ( 160 0 0 ) ( -160 0 0 ) bricks/b_rc_v4 [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 134217728 1048576 0
+( 160 8 128 ) ( 160 8 0 ) ( 160 0 0 ) bricks/b_rc_v4 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 134217728 1048576 0
+( -160 0 128 ) ( -160 0 0 ) ( -160 8 0 ) bricks/b_rc_v4 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 134217728 1048576 0
+}
+}
+{
+"classname" "light_sconce"
+"origin" "-128 -6 88"
+"light" "160"
+"spawnflags" "2"
+"dmg" "2"
+"health" "48"
+"_color" "1.0 0.82 0.62"
+}
+{
+"classname" "light_bulb"
+"origin" "-64 -12 96"
+"light" "160"
+"spawnflags" "2"
+"dmg" "2"
+"health" "48"
+"_color" "1.0 0.91 0.75"
+}
+{
+"classname" "light_deco_sconce"
+"origin" "0 -6 88"
+"light" "160"
+"spawnflags" "2"
+"dmg" "2"
+"health" "48"
+"_color" "1.0 0.86 0.68"
+}
+{
+"classname" "light_pendant"
+"origin" "64 -16 96"
+"light" "180"
+"spawnflags" "2"
+"dmg" "2"
+"health" "48"
+"_color" "1.0 0.88 0.70"
+}
+{
+"classname" "light_chandelier"
+"origin" "128 -20 96"
+"light" "200"
+"spawnflags" "2"
+"dmg" "2"
+"health" "48"
+"_color" "1.0 0.90 0.72"
+}

@@ -291,6 +291,21 @@ def _check_entities_common(
     silent_wav_warnings = 0
     nonloop_wav_warnings = 0
     loop_attn_warnings = 0
+    dm_stripped_ents = 0
+    zero_cashbags = 0
+    unnamed_friendlies = 0
+    hostile_casts = 0
+    hostile_triggered_casts = 0
+    hostile_territories = 0
+    long_centerprints: List[str] = []
+    missing_bmodel_ents: List[str] = []
+    bmodel_required_classes = {
+        "elements_raincloud", "elements_snowcloud",
+        "ai_territory", "ai_event_hostile", "ai_event_follow",
+        "func_door", "func_door_rotating", "func_button", "func_plat", "func_explosive",
+        "trigger_multiple", "trigger_once", "trigger_push", "trigger_unlock",
+        "trigger_hurt", "trigger_hurt_fire", "trigger_gravity", "misc_cutscene_trigger",
+    }
 
     for idx, ent in enumerate(entities):
         cls = ent.get("classname", "")
@@ -365,7 +380,7 @@ def _check_entities_common(
             noise_norm = ent.get("noise", "").strip().lower().replace("\\", "/")
             if noise_norm.endswith(".wav"):
                 noise_norm = noise_norm[:-4]
-            if noise_norm == "world/mov_watr":
+            if noise_norm in ("world/mov_watr", "world/stp_watr"):
                 silent_wav_warnings += 1
             sf = _parse_int(ent.get("spawnflags"), 0)
             if sf & 1:
@@ -374,6 +389,37 @@ def _check_entities_common(
                 attn_raw = ent.get("attenuation", "").strip()
                 if attn_raw and attn_raw != "3":
                     loop_attn_warnings += 1
+        elif cls in ("func_explosive", "elements_raincloud", "elements_snowcloud"):
+            dm_stripped_ents += 1
+        elif cls in ("item_cashbagsmall", "item_cashbaglarge"):
+            cc = _parse_int(ent.get("currentcash"), 0)
+            if cc <= 0:
+                zero_cashbags += 1
+        elif cls in ("ai_territory", "ai_event_hostile"):
+            hostile_territories += 1
+        elif cls.startswith("cast_"):
+            cg = _parse_int(ent.get("cast_group"), 0)
+            if cg == 1 and not ent.get("name", "").strip():
+                unnamed_friendlies += 1
+            elif cg >= 2:
+                hostile_casts += 1
+                sf = _parse_int(ent.get("spawnflags"), 0)
+                if ent.get("targetname", "").strip() or (sf & 2):
+                    hostile_triggered_casts += 1
+
+        if cls != "worldspawn" and cls != "target_lightramp" and "message" in ent:
+            raw_msg = ent.get("message", "")
+            # Split on literal two-char \n escape or actual newline
+            for seg in raw_msg.replace("\\n", "\n").split("\n"):
+                if len(seg) > 38:
+                    if len(long_centerprints) < 4:
+                        long_centerprints.append(f"{cls}#{idx} ({len(seg)}ch)")
+                    break
+
+        if cls in bmodel_required_classes:
+            has_bmodel = ("model" in ent) if from_bsp else (ent.get("__brush_count", "0") != "0")
+            if not has_bmodel and len(missing_bmodel_ents) < 6:
+                missing_bmodel_ents.append(f"{cls}#{idx}")
 
     if worldspawn is None:
         diag.error("Missing worldspawn entity (entity #0 must have classname 'worldspawn').")
@@ -401,6 +447,19 @@ def _check_entities_common(
                         "ericw-tools Q2/Kingpin mode expects 0..1 (e.g. 0.05..0.20), so >1 washes out the map."
                     )
 
+        ws_msg = worldspawn.get("message", "")
+        if ws_msg:
+            if "\r" in ws_msg or "\n" in ws_msg:
+                diag.warn(
+                    "worldspawn 'message' contains a raw CR/LF newline inside quotes "
+                    "(overwrites line 1 in console; use the two-character '\\n' escape instead)."
+                )
+            elif (hostile_casts > 0 or unnamed_friendlies > 0) and dm_spawns == 0 and len(ws_msg.encode("utf-8", errors="replace")) > 22:
+                diag.warn(
+                    f"SP worldspawn 'message' is {len(ws_msg)}B (> 22B budget for autosave 'ENTERING %s' in comment[32]; "
+                    "may print 'Com_sprintf: overflow in 32' on map load)."
+                )
+
     if tb_entities > 0:
         msg = (
             f"Found unstripped TrenchBroom '_tb_*' properties on {tb_entities} entity/entities; "
@@ -422,6 +481,11 @@ def _check_entities_common(
     elif sp_spawns == 0:
         diag.warn("No 'info_player_start' found (add one so 'map <name>' works in solo/listen testing).")
 
+    if missing_bmodel_ents:
+        diag.error(
+            f"Brush-required entity/entities have no brush geometry / model (*N) — will crash with 'PF_setmodel: NULL' on load: "
+            + ", ".join(missing_bmodel_ents)
+        )
     if cashspawn_missing_type > 0:
         diag.error(
             f"{cashspawn_missing_type} 'dm_cashspawn' entity/entities missing valid 'type' ('cashroll' or 'cashbag') "
@@ -457,8 +521,8 @@ def _check_entities_common(
         )
     if silent_wav_warnings > 0:
         diag.warn(
-            f"{silent_wav_warnings} target_speaker entity/entities reference stock 'world/mov_watr' "
-            "(0-byte silent WAV in retail Kingpin)."
+            f"{silent_wav_warnings} target_speaker entity/entities reference broken 0-byte stock WAV "
+            "('world/mov_watr' or 'world/stp_watr' — silent in retail Kingpin)."
         )
     if nonloop_wav_warnings > 0:
         diag.warn(
@@ -469,6 +533,32 @@ def _check_entities_common(
         diag.warn(
             f"{loop_attn_warnings} looped target_speaker entity/entities (spawnflags 1) set attenuation != 3 "
             "(snd_dma.c ignores attenuation on loops and hardcodes 0.003 / ~413u; use staggered triggered speakers for far reach)."
+        )
+    if dm_stripped_ents > 0 and (dm_spawns > 0 or safebags > 0 or cashspawns > 0):
+        diag.warn(
+            f"{dm_stripped_ents} entity/entities (func_explosive / elements_raincloud / elements_snowcloud) "
+            "are stripped by vanilla Kingpin 1.21 in deathmatch 1 (SP/co-op/modded only)."
+        )
+    if zero_cashbags > 0:
+        diag.warn(
+            f"{zero_cashbags} item_cashbagsmall/item_cashbaglarge entity/entities have missing or <= 0 'currentcash' "
+            "(prints 'Counterfeit money! 0 dollars found' in SP)."
+        )
+    if unnamed_friendlies > 0:
+        diag.warn(
+            f"{unnamed_friendlies} friendly cast_* entity/entities (cast_group 1) lack a 'name' key "
+            "(SDK logs warning: all friendly characters MUST have a name)."
+        )
+    if (hostile_casts - hostile_triggered_casts) > 0 and hostile_territories == 0:
+        untriggered = hostile_casts - hostile_triggered_casts
+        diag.warn(
+            f"{untriggered}/{hostile_casts} untriggered hostile cast_* entity/entities (cast_group >= 2) have no "
+            "ai_territory or ai_event_hostile brush (cast_group >= 2 alone will stand passively unless approached with a raised weapon)."
+        )
+    if long_centerprints:
+        diag.warn(
+            "Trigger/door 'message' has unwrapped line(s) > 38 chars (Kingpin SCR_DrawCenterString does not wrap "
+            f"and truncates at 40 stock / 64 KPX chars; add explicit '\\n' breaks): {', '.join(long_centerprints)}"
         )
 
     diag.info(
@@ -595,8 +685,23 @@ def cmd_check_map(args: argparse.Namespace) -> int:
     min_pt = [math.inf, math.inf, math.inf]
     max_pt = [-math.inf, -math.inf, -math.inf]
 
+    # Spatial geometry tracking for movement, safebag grounding, clip overhang, and alpha-grate checks
+    solid_world_boxes: List[Tuple[float, float, float, float, float, float]] = []
+    sky_world_boxes: List[Tuple[float, float, float, float, float, float]] = []
+    alpha_grate_boxes: List[Tuple[float, float, float, float, float, float, str]] = []
+    wall_bevel_clips: List[Tuple[float, float, float, float, float, float]] = []
+    push_boxes: List[Tuple[Dict[str, str], Tuple[float, float, float, float, float, float]]] = []
+
     brush_contents_or = 0
     brush_is_structural_world = False
+    brush_min = [math.inf, math.inf, math.inf]
+    brush_max = [-math.inf, -math.inf, -math.inf]
+    brush_has_sky = False
+    brush_has_alpha_grate = ""
+    brush_has_xy_bevel = False
+    brush_face_count = 0
+
+    unclosed_kv_lines = 0
 
     with map_path.open("r", encoding="utf-8", errors="replace") as f:
         for line_no, raw in enumerate(f, 1):
@@ -613,25 +718,37 @@ def cmd_check_map(args: argparse.Namespace) -> int:
             if current_ent is None:
                 if s == "{":
                     current_ent = {}
+                    ent_brush_count = 0
                 continue
 
             if not in_brush:
                 if s == "{":
                     in_brush = True
+                    ent_brush_count += 1
                     total_brushes += 1
                     brush_contents_or = 0
                     brush_is_structural_world = False
+                    brush_min = [math.inf, math.inf, math.inf]
+                    brush_max = [-math.inf, -math.inf, -math.inf]
+                    brush_has_sky = False
+                    brush_has_alpha_grate = ""
+                    brush_has_xy_bevel = False
+                    brush_face_count = 0
                     if len(entities) == 0 and current_ent.get("classname", "") == "worldspawn":
                         worldspawn_brushes += 1
                         brush_is_structural_world = True
                     continue
                 if s == "}":
+                    if ent_brush_count > 0:
+                        current_ent["__brush_count"] = str(ent_brush_count)
                     entities.append(current_ent)
                     current_ent = None
                     continue
                 mkv = RE_KV.match(s)
                 if mkv:
                     current_ent[mkv.group(1)] = mkv.group(2)
+                elif s.count('"') % 2 == 1:
+                    unclosed_kv_lines += 1
                 continue
 
             # Inside a brush
@@ -643,12 +760,38 @@ def cmd_check_map(args: argparse.Namespace) -> int:
                     brush_contents_or & (CONTENTS_PLAYERCLIP | CONTENTS_SOLID | CONTENTS_MIST)
                 ):
                     ladder_missing_clip_brushes += 1
+                if brush_min[0] < math.inf:
+                    bbox = (brush_min[0], brush_min[1], brush_min[2], brush_max[0], brush_max[1], brush_max[2])
+                    ent_cls = current_ent.get("classname", "") if current_ent else ""
+                    non_solid_mask = (
+                        CONTENTS_MIST | 0x20 | CONTENTS_PLAYERCLIP | CONTENTS_MONSTERCLIP
+                        | CONTENTS_AREAPORTAL | CONTENTS_ORIGIN | CONTENTS_LADDER
+                    )
+                    if brush_is_structural_world:
+                        if brush_has_sky:
+                            sky_world_boxes.append(bbox)
+                        elif (brush_contents_or & non_solid_mask) == 0:
+                            solid_world_boxes.append(bbox)
+                        if brush_has_alpha_grate and (bbox[5] - bbox[2]) <= 16.0:
+                            alpha_grate_boxes.append((*bbox, brush_has_alpha_grate))
+                        if (
+                            (brush_contents_or & CONTENTS_PLAYERCLIP)
+                            and not (brush_contents_or & CONTENTS_LADDER)
+                            and brush_has_xy_bevel
+                        ):
+                            wall_bevel_clips.append(bbox)
+                    elif ent_cls in ("func_group", "func_detail", "func_detail_wall", "func_detail_fence"):
+                        if not brush_has_sky and (brush_contents_or & non_solid_mask) == 0:
+                            solid_world_boxes.append(bbox)
+                    elif ent_cls == "trigger_push" and current_ent is not None:
+                        push_boxes.append((current_ent, bbox))
                 continue
 
             mp = RE_PLANE_PREFIX.match(s)
             if not mp:
                 continue
 
+            brush_face_count += 1
             coords = [float(mp.group(i)) for i in range(1, 10)]
             for idx in range(0, 9, 3):
                 for axis in range(3):
@@ -657,6 +800,21 @@ def cmd_check_map(args: argparse.Namespace) -> int:
                         min_pt[axis] = val
                     if val > max_pt[axis]:
                         max_pt[axis] = val
+                    if val < brush_min[axis]:
+                        brush_min[axis] = val
+                    if val > brush_max[axis]:
+                        brush_max[axis] = val
+
+            # Compute plane normal to detect vertical XY bevels (wall clip ramps) and horizontal grates
+            v1x, v1y, v1z = coords[0] - coords[3], coords[1] - coords[4], coords[2] - coords[5]
+            v2x, v2y, v2z = coords[6] - coords[3], coords[7] - coords[4], coords[8] - coords[5]
+            nx = v1y * v2z - v1z * v2y
+            ny = v1z * v2x - v1x * v2z
+            nz = v1x * v2y - v1y * v2x
+            nlen = math.sqrt(nx * nx + ny * ny + nz * nz) or 1.0
+            nx, ny, nz = nx / nlen, ny / nlen, nz / nlen
+            if abs(nz) < 0.15 and abs(nx) > 0.15 and abs(ny) > 0.15:
+                brush_has_xy_bevel = True
 
             tex = mp.group(10) or mp.group(11) or ""
             tail = mp.group(12)
@@ -674,6 +832,10 @@ def cmd_check_map(args: argparse.Namespace) -> int:
                     flags = 0
 
             brush_contents_or |= contents
+            if flags & SURF_SKY:
+                brush_has_sky = True
+            if (flags & SURF_ALPHA) and abs(nz) > 0.85 and "grate" in tex.lower():
+                brush_has_alpha_grate = tex.lower()
             is_detail = (contents & (CONTENTS_DETAIL | CONTENTS_TRANSLUCENT)) != 0
             if brush_is_structural_world and not is_detail:
                 structural_faces += 1
@@ -700,6 +862,12 @@ def cmd_check_map(args: argparse.Namespace) -> int:
         diag.info(f"Header: Game={header_game or '?'} | Format={header_format or '?'}")
     else:
         diag.info("No TrenchBroom header comments found (not an error, just plain .map text).")
+
+    if unclosed_kv_lines > 0:
+        diag.warn(
+            f"Found {unclosed_kv_lines} entity key/value line(s) split across raw line breaks inside quotes "
+            "(raw CR/LF inside 'message' overwrites line 1 in Kingpin console; use literal '\\n' escape on one line)."
+        )
 
     ent_summary = _check_entities_common(entities, diag, args.strict_vanilla, from_bsp=False)
 
@@ -746,6 +914,133 @@ def cmd_check_map(args: argparse.Namespace) -> int:
         diag.warn(
             f"{len(mixed_alpha_tex)} texture(s) used BOTH opaque and with SURF_ALPHA (0x1000) "
             f"(renderer texture-cache collision): {', '.join(mixed_alpha_tex[:6])}"
+        )
+
+    # --- Spatial Geometry Lints (Safebag Grounding, Push Hull, Clip Overhang, Alpha Grates) ---
+    # 1. Floating or sunken dm_safebag (MOVETYPE_NONE, money_lg.md2 min_z = -14.96 -> exact Z = floor_z + 15)
+    for ent in entities:
+        if ent.get("classname") != "dm_safebag":
+            continue
+        parts = ent.get("origin", "").split()
+        if len(parts) != 3:
+            continue
+        try:
+            sx, sy, sz = float(parts[0]), float(parts[1]), float(parts[2])
+        except ValueError:
+            continue
+        floors_below = [
+            b[5]
+            for b in solid_world_boxes
+            if (b[0] - 4.0 <= sx <= b[3] + 4.0) and (b[1] - 4.0 <= sy <= b[4] + 4.0) and (b[5] <= sz + 2.0)
+        ]
+        if floors_below:
+            z_floor = max(floors_below)
+            dz = sz - z_floor
+            if abs(dz - 15.0) > 3.5:
+                diag.warn(
+                    f"dm_safebag at ({sx:.0f}, {sy:.0f}, {sz:.0f}) is {dz:.1f}u above floor z={z_floor:.0f} "
+                    f"(MOVETYPE_NONE; set origin Z={z_floor + 15.0:.0f} = floor_z + 15 so it doesn't float/sink)."
+                )
+
+    # 2. Horizontal trigger_push 72u player-hull ceiling-bonk check
+    vert_pushes = [
+        bb for pe, bb in push_boxes if _parse_float(pe.get("angle"), 0.0) == -1.0
+    ]
+    for pe, bb in push_boxes:
+        ang = _parse_float(pe.get("angle"), 0.0)
+        if ang is None or ang < 0:
+            continue
+        px0, py0, pz0, px1, py1, pz1 = bb
+        # Check if a solid ceiling/lip overlaps the horizontal push within the standing 72u hull above pz0
+        for sb in solid_world_boxes:
+            if sb[3] <= px0 + 4.0 or sb[0] >= px1 - 4.0 or sb[4] <= py0 + 4.0 or sb[1] >= py1 - 4.0:
+                continue
+            # Solid underside sitting inside (pz0 + 16, pz0 + 68) can catch a rising 72u player's head!
+            if (pz0 + 16.0) < sb[2] < (pz0 + 68.0) and sb[5] > sb[2]:
+                # Only warn if this horizontal push is paired with a vertical push shaft or low overhead deck
+                overlaps_vert = any(
+                    not (vb[3] <= px0 or vb[0] >= px1 or vb[4] <= py0 or vb[1] >= py1)
+                    and vb[5] >= pz0 - 8.0
+                    for vb in vert_pushes
+                )
+                if overlaps_vert:
+                    diag.warn(
+                        f"Horizontal trigger_push (z={pz0:.0f}..{pz1:.0f}) paired with vertical lift overlaps "
+                        f"ceiling underside at z={sb[2]:.0f} within 72u player hull (start lateral push higher to avoid head bonks)."
+                    )
+                    break
+
+    # 3. Overhanging beveled wall PLAYERCLIP ramp corner-snag check
+    overhang_clips = 0
+    for cb in wall_bevel_clips:
+        cx0, cy0, cz0, cx1, cy1, cz1 = cb
+        # Find solid wall brushes touching/backing this clip ramp in Z and XY
+        touching_walls = [
+            sb for sb in solid_world_boxes
+            if (sb[5] > cz0 + 4.0 and sb[2] < cz1 - 4.0)
+            and (sb[3] >= cx0 - 2.0 and sb[0] <= cx1 + 2.0)
+            and (sb[4] >= cy0 - 2.0 and sb[1] <= cy1 + 2.0)
+            and max(sb[3] - sb[0], sb[4] - sb[1]) >= max(cx1 - cx0, cy1 - cy0)
+        ]
+        if not touching_walls:
+            continue
+        # If the clip ramp's wider span sticks past ALL backing walls on an end by 1..24u, flag corner overhang!
+        w_min_x = min(w[0] for w in touching_walls)
+        w_max_x = max(w[3] for w in touching_walls)
+        w_min_y = min(w[1] for w in touching_walls)
+        w_max_y = max(w[4] for w in touching_walls)
+        span_x = cx1 - cx0
+        span_y = cy1 - cy0
+        if span_x >= span_y and ((cx0 < w_min_x - 1.0 and cx1 > w_min_x + 4.0) or (cx1 > w_max_x + 1.0 and cx0 < w_max_x - 4.0)):
+            overhang_clips += 1
+        elif span_y > span_x and ((cy0 < w_min_y - 1.0 and cy1 > w_min_y + 4.0) or (cy1 > w_max_y + 1.0 and cy0 < w_max_y - 4.0)):
+            overhang_clips += 1
+    if overhang_clips > 0:
+        diag.warn(
+            f"{overhang_clips} beveled wall PLAYERCLIP ramp(s) extend past their backing wall corner "
+            "(can snag wall-hugging players in open air; trim clip ramps strictly inside wall corners)."
+        )
+
+    # 4. Horizontal SURF_ALPHA grate over skybox/void (HOM smear / skybox bleed check)
+    sky_grates = 0
+    for gx0, gy0, gz0, gx1, gy1, gz1, gtex in alpha_grate_boxes:
+        gcx, gcy = 0.5 * (gx0 + gx1), 0.5 * (gy0 + gy1)
+        has_solid_below = any(
+            (sb[0] <= gcx <= sb[3]) and (sb[1] <= gcy <= sb[4]) and (sb[5] <= gz0 + 1.0)
+            for sb in solid_world_boxes
+        )
+        if not has_solid_below:
+            sky_grates += 1
+    if sky_grates > 0:
+        diag.warn(
+            f"{sky_grates} horizontal SURF_ALPHA grate brush(es) have no opaque solid floor beneath them "
+            "(exposes skybox/void and causes camera-pan HOM smear; use solid recessed channels or non-alpha grates)."
+        )
+
+    # 5. ai_combat_spot inside solid world geometry check
+    solid_combat_spots = 0
+    for ent in entities:
+        if ent.get("classname") != "ai_combat_spot":
+            continue
+        parts = ent.get("origin", "").split()
+        if len(parts) != 3:
+            continue
+        try:
+            cx, cy, cz = float(parts[0]), float(parts[1]), float(parts[2])
+        except ValueError:
+            continue
+        # SDK tests actor standing hull (-16..16, -16..16, -24..48) around origin; check strict interior overlap
+        if any(
+            (sb[3] > cx - 15.0 and sb[0] < cx + 15.0)
+            and (sb[4] > cy - 15.0 and sb[1] < cy + 15.0)
+            and (sb[5] > cz - 23.0 and sb[2] < cz + 47.0)
+            for sb in solid_world_boxes
+        ):
+            solid_combat_spots += 1
+    if solid_combat_spots > 0:
+        diag.warn(
+            f"{solid_combat_spots} ai_combat_spot entity/entities overlap solid world brushes "
+            "(SDK prints 'Warning: ai_combat_spot in solid' and ignores them)."
         )
 
     if min_pt[0] < math.inf:
@@ -812,23 +1107,27 @@ def cmd_check_map(args: argparse.Namespace) -> int:
 
 
 def _parse_entstring(ent_text: str) -> List[Dict[str, str]]:
-    """Parse LUMP_ENTITIES text into a list of entity key/value dictionaries."""
+    """Parse LUMP_ENTITIES text into a list of entity key/value dictionaries (preserving multiline values)."""
     entities: List[Dict[str, str]] = []
+    re_tok = re.compile(r'"([^"]*)"|(\{|\})')
     cur: Optional[Dict[str, str]] = None
-    for raw in ent_text.splitlines():
-        s = raw.strip()
-        if not s or s.startswith("//"):
-            continue
-        if s == "{":
+    pending_key: Optional[str] = None
+    for m in re_tok.finditer(ent_text):
+        qval, brace = m.group(1), m.group(2)
+        if brace == "{":
             cur = {}
-        elif s == "}":
+            pending_key = None
+        elif brace == "}":
             if cur is not None:
                 entities.append(cur)
                 cur = None
-        elif cur is not None:
-            m = RE_KV.match(s)
-            if m:
-                cur[m.group(1)] = m.group(2)
+            pending_key = None
+        elif qval is not None and cur is not None:
+            if pending_key is None:
+                pending_key = qval
+            else:
+                cur[pending_key] = qval
+                pending_key = None
     return entities
 
 

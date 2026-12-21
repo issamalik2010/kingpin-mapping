@@ -11,13 +11,13 @@ Point your compiler profile at your `ericw-tools` 2.0 folder (e.g. `<ericw-tools
 | Profile | `qbsp` | `vis` | `light` |
 | :--- | :--- | :--- | :--- |
 | **Fast test** | `-defaultpaths 0 -leaktest -nocolor -q2bsp` | `-defaultpaths 0 -nostate -nocolor -fast` | `-defaultpaths 0 -emissivequality low -gate 0.01 -nocolor` |
-| **Standard** | `-defaultpaths 0 -leaktest -nocolor -q2bsp` | `-defaultpaths 0 -nostate -nocolor` | `-defaultpaths 0 -extra4 -emissivequality low -gate 0.01 -nocolor` |
-| **Final bake** | `-defaultpaths 0 -leaktest -nocolor -q2bsp` | `-defaultpaths 0 -nostate -nocolor` | `-defaultpaths 0 -extra4 -emissivequality high -gate 0.01 -nocolor` |
+| **Standard** | `-defaultpaths 0 -leaktest -nocolor -q2bsp` | `-defaultpaths 0 -nostate -nocolor` | `-defaultpaths 0 -extra4 -addmin -emissivequality low -gate 0.01 -nocolor` |
+| **Final bake** | `-defaultpaths 0 -leaktest -nocolor -q2bsp` | `-defaultpaths 0 -nostate -nocolor` | `-defaultpaths 0 -extra4 -addmin -emissivequality high -gate 0.01 -nocolor` |
 | **KPX Extended (`QBSP`)** | Replace `-q2bsp` with `-qbism` | Same as Standard/Fast | Same as Standard/Final |
 | **Strict Vanilla `IBSP`** | Add `-noallowupgrade` alongside `-q2bsp` | Same | Same |
 | **Leak Debug** | `-defaultpaths 0 -leaktest -keepprt -debugleak -nocolor -q2bsp` | Skip until leak fixed | Skip until leak fixed |
 
-> **Path Note:** When compiling a `.map` located outside a standard `<basedir>/main/maps/` tree (for example, raw exports or isolated test directories), explicitly pass `-basedir <kingpin_dir> -gamedir main` (or `-path <dir>`) so `qbsp` and `light` can locate textures, `.wal`/`.wal_json`, and `.env` files.
+> **Path Note:** When compiling a `.map` located outside a standard `<basedir>/main/maps/` tree (for example, scratch builds or isolated test folders) with `-defaultpaths 0`, pass the **full absolute mod path** via `-gamedir "<kingpin_dir>\main" -path "<kingpin_dir>\main" -filepriority loose` (not relative `-basedir <dir> -gamedir main`). If `qbsp`/`light` print `Couldn't locate texture`, both `.wal` colored radiosity bounce AND `_light_alpha 1` alpha-mask shadows silently break.
 
 ---
 
@@ -80,7 +80,8 @@ Point your compiler profile at your `ericw-tools` 2.0 folder (e.g. `<ericw-tools
 
 ### Common CLI Flags
 - `-extra` (2×2 supersampling) / `-extra4` (4×4 supersampling — used in Standard/Final profiles).
-- `-emissivequality low|high`: Controls sampling density on surface lights (`SURF_LIGHT`).
+- `-addmin`: Makes `_minlight` strictly **additive** instead of acting as a clamping floor that lifts dark shadows to a flat uniform gray/orange. Highly recommended for Kingpin's low-lit noir contrast.
+- `-emissivequality low|high`: Controls sampling density on surface lights (`SURF_LIGHT`). On maps with many `_light_alpha 1` filtered faces (such as steel-grate catwalks) paired with `-extra4` and `-bounce`, `-emissivequality high` can multiply bounce raytracing by 10×+; prefer **`-extra4 -addmin -emissivequality low -gate 0.01`** for crisp 4×4 supersampled shadows in under a minute.
 - `-gate <f>` (default `0.001`; Boiler Room profiles use `-gate 0.01`): Cutoff threshold below which faint distant light/bounce contributions are culled for much faster bakes.
 - `-soft [n]`: Penumbra smoothing across lightmap texels.
 - `-sunsamples <n>`: Sample count for `-soft` / `_sunlight_penumbra` skylights.
@@ -90,15 +91,18 @@ Point your compiler profile at your `ericw-tools` 2.0 folder (e.g. `<ericw-tools
 
 ### Critical `worldspawn` Lighting Keys
 - **`_bouncestyled` (`0` recommended, ericw default `1`):** Always set `"_bouncestyled" "0"` for Kingpin; bounced styled light styles multiply dynamic lightmap updates and degrade Kingpin frame rates.
-- **`_dirt` (`1` recommended, default `0`):** Enables ambient occlusion (`_dirtmode`, `_dirtdepth`, `_dirtscale`, `_dirtgain`, `_dirtangle`).
-- **`_minlight` (`0..1` in Q2 mode!):** Global ambient floor. In `qbsp -q2bsp` / `-qbism` mode, `ericw` uses **`0..1`** scale (`0.05`–`0.20`), **not** Quake 1's `0..255`. Pair with `"_minlight_color" "r g b"` (`0..255` or `0..1`) and `"_minlight_dirt" "1"`.
-- **Sun & Skylights:**
-  - `"_sunlight" "<strength>"`, `"_sun_mangle" "<yaw> <pitch> <roll>"` (pitch `-90` points straight down), `"_sunlight_color" "r g b"`, `"_sunlight_penumbra" "<deg>"`.
+- **`_dirt` (`1` recommended on virtually every map, default `0`):** Enables ambient occlusion (`_dirtmode`, `_dirtdepth`, `_dirtscale`, `_dirtgain`, `_dirtangle`) that grounds corners, props, and floor/wall seams cleanly.
+- **`_minlight` (`0..1` in Q2 mode!):** Global ambient contribution. In `qbsp -q2bsp` / `-qbism` mode, `ericw` uses **`0..1`** scale (`0.02`–`0.12` for moody noir; never `> 1.0`, which washes out the map). Pass **`-addmin`** on `light.exe` so `_minlight` adds gently instead of flattening deep shadow contrast; pair with `"_minlight_color" "r g b"` and `"_minlight_dirt" "1"`.
+- **Sun & Skylights (Directional Contrast Even at Night):**
+  - `"_sunlight" "<strength>"`, `"_sun_mangle" "<yaw> <pitch> <roll>"` (pitch `-90` points straight down), `"_sunlight_color" "r g b"`, `"_sunlight_penumbra" "<deg>"`. **Use a low-value directional sun even on night maps** (e.g. cool moonlight `_sunlight 20..50`) so exteriors get crisp directional glow and shadow modeling instead of flat even lighting.
   - `"_sun2"`, `"_sun2_mangle"`, `"_sun2_color"` for a secondary directional sun (useful even upward for reflected rooms).
-  - `"_sunlight2" "<strength>"` / `"_sunlight2_color"` (upper hemisphere sky dome) and `"_sunlight3"` / `"_sunlight3_color"` (lower bounce hemisphere).
+  - `"_sunlight2" "<strength>"` / `"_sunlight2_color"` (upper hemisphere sky dome) and `"_sunlight3"` / `"_sunlight3_color"` (lower ground/under-dome bounce fill). Keep both domes **weak** so alleys, overhangs, and interior rooms remain genuinely dark and atmospheric instead of uniformly flooded.
 - **Bounce / Radiosity:**
   - `"_bounce" "1"`, `"_bouncescale" "<f>"`, `"_bouncecolorscale" "<0..1>"` (note: colors come from `.wal` palette average or `.wal_json` `"color"`).
-- **Global Scaling:** `"_gamma"`, `"_dist"`, `"_range"`, `"_anglescale"`, `"_surflightscale"`, `"_surflightskyscale"`, `"_surflight_minlight_scale"`.
+- **Noir Lighting & Translucent Glass Recipe (`ericw-tools 2.0`):**
+  - Set **`CONTENTS_TRANSLUCENT` (`0x10000000`)** on window and interior glass brushes so sunlight and room lights transmit naturally through panes while real 3D frames, thin secondary mullions, crooked boarding planks, and `"_light_alpha" "1"` grates cast razor-sharp shadows.
+  - Carve dramatic interior contrast using aimed downward conical spotlights (`mangle "0 -90 0"`, `angle 50–68`, `_softangle 22–30`, `delay 2` inverse-square falloff) with low bulb `SURF_LIGHT` (`16–32`, plus a tiny under-shade rim light) so vaulted ceilings and rafters stay inky dark; leave secondary fixtures unlit/broken to create genuine shadow pockets, and contrast cool directional exterior moonlight (`_sunlight` + weak `_sun2`, tiny `_sunlight2 3–5`, `_sunlight3 0`, `-addmin`, `_minlight 0.004–0.01`, `_dirtscale 1.8–2.0`, `_bouncescale 0.35–0.45`) and inward cool window-portal rim spotlights against isolated warm amber/crimson interior pools.
+  - Inside pitch-black flashlight rooms, avoid `SURF_LIGHT` even on small pilot LEDs (radiosity bounce lights up compact rooms); use self-lit `_minlight` + `_minlight_color` with a tiny short-range `delay 2` point light (`light 18–25`, `wait 2.4`) instead.
 
 ### Light Entity & Bmodel Keys
 - **Point `light` keys:** `light`, `wait`, `delay` (`0` linear, `1` `1/x`, `2` `1/x^2`, `3` constant, `4` local minlight, `5` softer `1/x^2`), `_falloff`, `_color`, `targetname`, `style`, `_anglescale`, `_dirt`, `_deviance` + `_samples` (area-light soft shadows).

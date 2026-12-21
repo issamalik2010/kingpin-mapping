@@ -1,0 +1,32 @@
+// Game: Kingpin
+// Format: Quake2 (Valve)
+// Prefab: Xatrix Spinning Rooftop Street Sign (rc4)
+// Category: urban
+// Extracted directly from retail Kingpin map 'rc4.bsp' (entity #133).
+// Origin: bottom-center at (0,0,0). 100% vanilla DM safe.
+{
+"classname" "worldspawn"
+"Version" "220"
+}
+{
+"classname" "func_rotating"
+"speed" "60"
+"spawnflags" "1"
+"_minlight" "0.2"
+{
+( -4 -32 64 ) ( -4 32 64 ) ( 4 32 64 ) metals/mt_pv_m26y [ 1 0 0 882 ] [ 0 -1 0 886 ] 0 1 1 1 8388608 0
+( -4 32 0 ) ( -4 -32 0 ) ( 4 -32 0 ) metals/mt_pv_m26y [ 1 0 0 882 ] [ 0 -1 0 886 ] 0 1 1 1 8388608 0
+( -4 32 64 ) ( -4 32 0 ) ( 4 32 0 ) metals/mt_pv_m26y [ 1 0 0 882 ] [ 0 0 -1 -106 ] 0 1 1 1 8388608 0
+( 4 -32 64 ) ( 4 -32 0 ) ( -4 -32 0 ) metals/mt_pv_m26y [ 1 0 0 882 ] [ 0 0 -1 -106 ] 0 1 1 1 8388608 0
+( 4 32 64 ) ( 4 32 0 ) ( 4 -32 0 ) props/sg_sr_b3 [ 0 1 0 -928 ] [ 0 0 -1 0 ] 0 1 1 1 1 220
+( -4 -32 64 ) ( -4 -32 0 ) ( -4 32 0 ) props/sg_sr_b3 [ 0 1 0 -928 ] [ 0 0 -1 0 ] 0 1 1 1 1 220
+}
+{
+( -8 0 22 ) ( -8 0 21 ) ( -8 1 22 ) common/0_origin [ 0 -1 0 0 ] [ 0 0 -1 22 ] 0 1 1 16777216 0 0
+( 0 -8 22 ) ( -1 -8 22 ) ( 0 -8 23 ) common/0_origin [ 1 0 0 0 ] [ 0 0 -1 22 ] 0 1 1 16777216 0 0
+( 0 0 14 ) ( 0 -1 14 ) ( 1 0 14 ) common/0_origin [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 16777216 0 0
+( 0 0 30 ) ( -1 0 30 ) ( 0 1 30 ) common/0_origin [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 16777216 0 0
+( 0 8 22 ) ( 0 8 21 ) ( 1 8 22 ) common/0_origin [ -1 0 0 0 ] [ 0 0 -1 22 ] 0 1 1 16777216 0 0
+( 8 0 22 ) ( 8 -1 22 ) ( 8 0 23 ) common/0_origin [ 0 1 0 0 ] [ 0 0 -1 22 ] 0 1 1 16777216 0 0
+}
+}

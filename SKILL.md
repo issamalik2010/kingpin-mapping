@@ -15,24 +15,37 @@ Always resolve conflicting advice in strict descending order:
 
 ---
 
+## Recommended 4-Stage Level Production Workflow
+
+For any new map or major rebuild, follow [level-production-pipeline.md](references/level-production-pipeline.md) (skip earlier stages only for narrow fixes or straight ports):
+
+1. **Research:** Ground the setting in real photos, aerial/street views, film/TV stills, and walkthrough videos, and audit matching Kingpin stock textures/prefabs.
+2. **Concept (`Review Gate 1`):** Render 3–5 specific eye-level concept images (`image-generator` / Nano Banana) plus a 2D top-down layout & progression blueprint; iterate with the user before building brushwork.
+3. **Rough Execution (`Review Gate 2`):** Build a sealed, simply textured playable blockout with working progression, doors, AI/territories, and fast base lighting (`vis -fast`, `light -addmin`); compare shapes/mood against the concept art and get user sign-off on flow, scale, and density before detailing.
+4. **Fine Execution:** Add architectural depth, catalog-verified prefabs, `lightflare`s, scripts/cutscenes, `HINT`/clip optimization, and final `-extra4 -addmin` colored radiosity, auditing finished eye-level views closely against the concept art.
+
+---
+
 ## Non-Negotiable Kingpin Map Requirements
 
 Check every item below before compiling or releasing a level:
 
 - **Sealed World Hull:** Structural (non-`detail`, non-`translucent`, non-entity) `worldspawn` brushes must completely enclose every interior point and entity with zero gaps to the void. Compile with `qbsp -leaktest`; if a leak occurs, inspect the `.pts`/`.lin` file in TrenchBroom (`File -> Load Point File`).
 - **Skybox (`SURF_SKY` `0x4` + `worldspawn "sky"`):** Open-air areas must be sealed by structural brushes using `SURF_SKY` (`0x4`) on inward faces and `SURF_NODRAW` (`0x80`) on hidden exterior faces. Set `worldspawn` `"sky"` to a stock set (`sr` default, `pv`, `st`, `ty`, `rc`, `cp`, `hl`) or a custom `<name>` supplying all **7** TGAs in `main/env/`: `<name>{rt,bk,lf,ft,up,dn}.tga` plus `<name>winrefl.tga`. Kingpin ignores Q2's `skyrotate`/`skyaxis`. Keep sky clipping polygons simple (`<= 62` vertices after clipping; `> 64` can overflow).
-- **Valid Spawns & Mode Entities:** Include at least one `info_player_start` (SP / solo testing via `map <name>`) and `info_player_deathmatch` (DM/TDM). For Bagman, place `dm_safebag` and `dm_cashspawn` — **`dm_cashspawn` MUST set `"type"` to `"cashroll"` or `"cashbag"`** (omitting `"type"` causes a NULL-pointer crash in the SDK). Follow canonical Bagman team colors (Team 1 / `style 1` Dragons = Red/Black; Team 2 / `style 2` Nikki's Boyz = Yellow/Olive) and set `worldspawn` `"message"` using `"Level Name\nAuthorName"`.
+- **Valid Spawns, Titles & Mode Entities:** Include at least one `info_player_start` (SP / solo testing via `map <name>`) and `info_player_deathmatch` (DM/TDM). For Bagman, place `dm_safebag` and `dm_cashspawn` — **`dm_cashspawn` MUST set `"type"` to `"cashroll"` or `"cashbag"`** (omitting `"type"` causes a NULL-pointer crash in the SDK). Follow canonical Bagman team colors (Team 1 / `style 1` Dragons = Red/Black; Team 2 / `style 2` Nikki's Boyz = Yellow/Olive). Set `worldspawn` `"message"` using the two-character `\n` escape (`"Level Name\nAuthorName"`, **never** a raw CR/LF newline, which wipes line 1 in the console; keep SP titles concise `<= 22` bytes to avoid `Com_sprintf` autosave buffer overflow).
+- **Singleplayer AI, Economy & Progression:** Hostile `cast_group >= 2` NPCs do **not** attack on sight on standalone maps unless wired through `ai_territory`, `ai_event_hostile`, or triggers (`cast_use` / `localteam`); give idle guards looping `path_corner_cast` patrols, name **every** friendly `cast_group 1` character, keep breakable props clear of non-hostile NPCs, put SP weapons inside breakable crates, set explicit `"currentcash"` on cashbags/enemies, and vary progression beyond key-and-door loops. See [kingpin-modes-and-tricks.md](references/kingpin-modes-and-tricks.md).
 - **Image-Inspection Safety (Agent Tooling):** **Never call `read_file` directly on raw `.tga` or `.pcx` files** (raw `.tga` headers can be misidentified as Windows `.ico`, poisoning the turn). Always convert `.tga`/`.pcx` textures, screenshots, or thumbnails to `.png` or `.jpg` via Python Pillow first before visually inspecting them.
 - **Map Format & Export Hygiene:** Author with `// Game: Kingpin` and `// Format: Quake2 (Valve)` (`"Version" "220"` on `worldspawn`). **Always enable `Strip TrenchBroom specific entity properties`** (`stripTbProperties: true`) on export; unstripped `_tb_*` keys break stock Kingpin and older mods (Crash, CTF).
 - **Strict Naming & Map Prefixes:** Use strictly **lowercase**, **no spaces**, and **no hyphens (`-`)** for `.map`/`.bsp` filenames and texture paths/names (uppercase texture names trigger `MAX_GLTEXTURES` kicks on vanilla Kingpin). Beware engine-enforced filename prefixes: `bar_`, `office_` (disables weapons), `pawn_` (forces Pawn-o-matic).
 - **Textures & Bounce Color:** World TGAs are 24-bit RGB or 32-bit RGBA darkened ~50% (`0–127` RGB) to offset Kingpin's overbright renderer. For alpha TGAs, fill fully transparent pixels with black or edge-matched RGB to prevent halos, and never reuse the same texture name both with and without `SURF_ALPHA` (`0x1000`). Include `.wal` (built with `IMG2WAL`, not Wally) or `ericw-tools` `.wal_json` (`"color": [r, g, b]`) alongside TGAs so radiosity bounce light is colored instead of white.
-- **Lighting Pitfalls:**
-  - Set `"_bouncestyled" "0"` on `worldspawn` (ericw defaults to `1`, which severely drops Kingpin FPS).
-  - Set `"_dirt" "1"` on `worldspawn` for clean ambient occlusion.
+- **Lighting & Atmosphere Pitfalls:**
+  - Aim for Kingpin's **low-lit noir / steampunk / ghettopunk** contrast — avoid bright flat washes or monochrome orange/green floods. Use a low-value directional `worldspawn` sun (`_sunlight`) even at night, weak upper/lower dome fills (`_sunlight2`/`_sunlight3`), `light -addmin` (additive minlight instead of a shadow-flattening floor), `"_dirt" "1"`, `"_bouncestyled" "0"` (avoids severe FPS drops), and native `worldspawn` fog (`fogdensity`/`fogval`) on open vistas.
   - **`_minlight` uses `0..1` in Q2/Kingpin mode** (not `0..255` — values `> 1` wash out the entire map).
   - On MH Patch 11+ and KPX, set surface flag **`trans light` (`0x10000`)** on `alpha`/`trans33`/`trans66`/`wndw33`/`wndw66` world faces so they receive world lighting instead of rendering fullbright.
+  - Decouple `lightflare` entities from offset room-fill lights and place each flare directly against the bulb/sign/lamp surface that emits it.
 - **THE `tin` LEAK TRAP (`0x02000000`):** Kingpin's `tin` (`SURF_SNOW`, bit 25) collides with Quake 2 Remastered's `SURF_ALPHATEST`. In `ericw-tools 2.0 alpha 8+`, any brush face with `0x02000000` set is treated as non-sealing detail — **causing leaks and failing to block portals**. Never apply `tin` (`0x02000000`) to hull-sealing structural brushes.
 - **Token & Engine Caps:** Keep every quoted entity key and value `<= 127` bytes (`COM_Parse` limit). Keep lit face lightmap `(extent_s/16 + 1) * (extent_t/16 + 1) <= 867` (`Error: Bad s_blocklights size`). Stock renderer clips at near `4` / far `4096` units, and caps `lightflare` at `127` and directional model lights (`junior` + dynamic `light`) at `512`.
+- **Geometry Craft, Alignment & Plausibility:** Never overlap coplanar brushes (z-fighting), align **all** textures cleanly (cropping baked-in door frames on sheets like `floors/dr_st_m2` and keeping single-door handles opposite hinges; visually auditing alpha chains/grates for alignment breaks), frame alpha catwalks with solid steel perimeter channels so railing posts bolt into real steel, build diagonal cables and sloped stair handrails from vertex-sheared 3D convex prisms and curves (hooks, valve rims) from mitered vertex-matched segments (`_phong 1`), use `func_door_rotating` for hinged doors AND turning handwheel valves (`DOOR_X_AXIS`/`DOOR_Y_AXIS`, never pushing `func_button`s), keep wall decals on solid masonry between window bays, fill burning barrels with hollow recessed trash (`bricks/s_sr_m6`), seal street barricades wall-to-wall across sidewalks, let 3D brushwork carry detail whenever textures are simple/low-contrast, and verify every prefab against [prefab_catalog.csv](references/prefab_catalog.csv) (`kp_prefab.py inspect`). Every structure, route, and hazard must pass the plausibility sniff test with a coherent origin story; if a player can see an inviting area (beyond layered distant skylines), make it reachable and rewarding or seal it with an honest visible boundary. See [level-design-principles.md](references/level-design-principles.md).
 - **Release Companions (`txt/` & `pics/`):** Ship a community write-up in `main/txt/<mapname>.txt` and a post-game map-vote thumbnail in `main/pics/<mapname>.pcx` (`192×128` 8-bit indexed PCX v5, 1px `(255, 255, 255)` or `(221, 221, 221)` outer border, 1px `(167, 170, 167)` inner border, `<= 253` interior colors, palette index `255` = `(255, 0, 255)` strictly unused). See [kingpin-modes-and-tricks.md](references/kingpin-modes-and-tricks.md) for water, smoke/steam, audio, clipping, and glass framing standards.
 
 ---
@@ -58,19 +71,35 @@ Replace `<tools>` with your `ericw-tools` 2.0 folder (e.g. `<ericw-tools-dir>`) 
 
 ---
 
-## Automated Validation & Skybox Helper
+## Automated Toolkit (`scripts/`)
 
-Use [scripts/check_kingpin_map.py](scripts/check_kingpin_map.py) (zero third-party dependencies) before and after compiling:
+All 5 scripts in [scripts/](scripts/) are portable and contain zero hardcoded local paths (four are 100% Python stdlib; `kp_release_prep.py make-pcx` and `kp_capture.py` TGA->PNG conversion use Pillow if available):
 
-- **Pre-compile `.map` + asset lint:**
+- **Pre-compile `.map` + spatial geometry & asset lint ([check_kingpin_map.py](scripts/check_kingpin_map.py)):**
   `python -B scripts/check_kingpin_map.py check-map <path\to\map.map> [--gamedir <main_dir>] [--strict-vanilla]`
-  Checks map header, unstripped `_tb_*` keys, `>127`-byte tokens, `worldspawn` keys (`sky`, `_bouncestyled`, `_minlight <= 1.0`), missing spawns, `dm_cashspawn` `type`, `props_steam_machine` `1..10` range, `target_splash` `sounds 8` `deadticks >= 2`, silent/non-looping/attenuated-loop `target_speaker` traps, non-detail `tin` (`0x02000000`), `CONTENTS_PROJECTILECLIP` (`0x4000`), bare `CONTENTS_LADDER`, uppercase/opaque-alpha texture collisions, skybox 7-TGA set, loose TGA brightness/format/missing `.wal` or `.wal_json`, and `pics/<map>.pcx` voting thumbnail spec (when present).
-- **Post-compile `.bsp` verification:**
+  Checks map header, unstripped `_tb_*` keys, `>127`-byte tokens, `worldspawn` keys (`sky`, `_bouncestyled`, `_minlight <= 1.0`, `message` newline/SP 22B autosave cap), missing spawns, brush-required entities missing brush models (`PF_setmodel: NULL`), SP pitfalls (`item_cashbag*` missing `currentcash`, unnamed `cast_group 1` friendlies, hostile `cast_group >= 2` missing `ai_territory`/triggers, `ai_combat_spot` in solid, unwrapped `>38`-char centerprint lines), `dm_cashspawn` `type`, `props_steam_machine` `1..10` range, `target_splash` `sounds 8` `deadticks >= 2`, broken/non-looping/attenuated-loop `target_speaker` traps, vanilla-DM stripped entities, non-detail `tin` (`0x02000000`), `CONTENTS_PROJECTILECLIP` (`0x4000`), bare `CONTENTS_LADDER`, uppercase/opaque-alpha texture collisions, skybox 7-TGA set, loose TGA brightness/format/missing `.wal` or `.wal_json`, `pics/<map>.pcx` voting thumbnail spec, **plus spatial checks** for floating `dm_safebag`, `72u`-hull ceiling-bonk horizontal `trigger_push`, overhanging beveled wall `PLAYERCLIP` ramps, and horizontal `SURF_ALPHA` grates over skybox/void.
+- **Post-compile `.bsp` verification ([check_kingpin_map.py](scripts/check_kingpin_map.py)):**
   `python -B scripts/check_kingpin_map.py check-bsp <path\to\map.bsp> [--kpx]`
   Verifies `IBSP` v38 vs `QBSP` v38 limits, missing VIS/LIGHT lumps, entity tokens, texinfo flags, sky polygon edge counts (`<= 62`), and exact per-face lightmap extent `(w * h <= 867)`.
-- **Wrap unsealed open geometry in a skybox shell:**
+- **Wrap unsealed open geometry in a skybox shell ([check_kingpin_map.py](scripts/check_kingpin_map.py)):**
   `python -B scripts/check_kingpin_map.py wrap-skybox <in.map> <out.map> [--sky sr] [--pad 256] [--add-spawn]`
-  Encloses open geometry in 6 non-overlapping structural skybox walls (`SURF_SKY` inward, `SURF_NODRAW` outward) and ensures `"sky"` + `"_bouncestyled" "0"` are present.
+- **List, inspect, catalog & stamp Valve-220 prefabs ([kp_prefab.py](scripts/kp_prefab.py)):**
+  `python -B scripts/kp_prefab.py list [--category warehouse|industrial|urban|interiors|vehicles|lighting|gameplay] [--query <keyword>]`
+  `python -B scripts/kp_prefab.py inspect <prefab>` (exact convex-brush local bbox, mount type, Z-anchor offsets, entities)
+  `python -B scripts/kp_prefab.py catalog [--out references/prefab_catalog.csv]` (regenerates the offline anchor/bounds catalog without adding `info_null` clutter to prefabs)
+  `python -B scripts/kp_prefab.py stamp <prefab> --into <map.map> --at X Y Z [--yaw 0|90|180|270] [--suffix _2]`
+  Translates and rotates geometry, Valve-220 UV locks, `angle`/`angles` (including `props_steam_machine` unit direction vectors), and rewrites `target`/`targetname`/`team` keys cleanly across all `245` categorized prefabs.
+- **Release prep — PCX voting thumbnails, `.wal_json` bounce sidecars & `.txt` readmes ([kp_release_prep.py](scripts/kp_release_prep.py)):**
+  `python -B scripts/kp_release_prep.py make-pcx <shot.png> <main\pics\map.pcx> [--border white|gray]`
+  `python -B scripts/kp_release_prep.py make-wal-json <main\textures\mytheme>`
+  `python -B scripts/kp_release_prep.py scaffold-txt <map.bsp> <main\txt\map.txt> [--title T] [--author A]`
+- **Stock/custom asset search & BSP dependency audit ([kp_assets.py](scripts/kp_assets.py)):**
+  `python -B scripts/kp_assets.py textures <main_dir> [--query Q] [--alpha-only]`
+  `python -B scripts/kp_assets.py sounds <main_dir> [--query Q] [--loops-only]`
+  `python -B scripts/kp_assets.py audit-bsp <map.bsp> [--gamedir <main_dir>] [--stock-dir <stock_main>]`
+- **Config-safe live screenshot QA runner ([kp_capture.py](scripts/kp_capture.py)):**
+  `python -B scripts/kp_capture.py --exe <kingpin_kpx.exe> --gamedir <main_dir> --bsp <map.bsp> --shots <shots.json> --out <out_dir> [--noclip]`
+  Backs up user configs (`kpx_config.cfg`, `config.cfg`, `kpx_mapplays.dat`, `qconsole.log`), captures scripted views, converts `.tga` outputs to `.png`, and restores configs + purges temporary `.bsp`/`.cfg`/`svauto_*.dm2` files in a guaranteed `finally` block.
 
 ---
 
@@ -93,16 +122,28 @@ Use [scripts/check_kingpin_map.py](scripts/check_kingpin_map.py) (zero third-par
 | Water overrides glass window behind it, or grate smears skybox | Translucent glass touches water (OpenGL alpha sort), or `SURF_ALPHA` grate faces void/skybox | Leave `>= 12–16u` air gap + single-sided glass + real 3D opaque mullions; use recessed solid channels + 3D steel cross-bars instead of alpha grates over void |
 | Flowing water or cashdrop looks ungrounded | Waterfall/geyser starts/stops in mid-air or bare floor, or cashdrop hole shows void | Cap every stream with real nozzles/scuppers/recessed drains + floor/outfall grates; enclose spawner openings with dark back walls & hoppers |
 | Smoke (`target_splash` `sounds 8`) looks invisible or too faint | `TE_SFXSMOKE2` hardcodes a `1.8s` fade-in (`deadticks < 2` suppresses draw) | Start slightly lower with low `fxdensity` (`3`–`5`) and `deadticks 6`–`10`, or raise unclamped `alphalevel` (`16`–`18`) |
-| `props_steam_machine` invisible from dry deck or resets size | Origin below water vis-plane (PVS-culled) or `thudsurf`/`thudsnd > 10` (clamps to `5`) | Keep origin above water plane and keep `thudsurf`/`thudsnd` in `1..10` |
+| `props_steam_machine` shoots sideways, is invisible, or resets size | `s.angles` is a unit direction vector (`"angles" "0 0 1"` = UP, NOT `angle -1`), origin below water vis-plane, or `thudsurf`/`thudsnd > 10` | Set `"angles" "0 0 1"` for vertical plumes, keep origin above water plane, and keep `thudsurf`/`thudsnd` in `1..10` |
 | Invisible snag near wall corner or ceiling bonk on vertical push | Clip ramp juts past wall corner, or lateral `trigger_push` catches `72u` player head early | Keep clip ramps strictly inside wall edges; run vertical lift until feet clear lip before lateral push |
-| Looped ambient/water speaker silent, cuts off, or only audible up close | Stock `world/mov_watr.wav` is 0 bytes; looped `spawnflags 1` hardcodes `0.003` attenuation (~`413u` max) | Audit stock WAVs; for >413u reach, drive two crossfaded triggered speakers (`attenuation 2`) via staggered `func_timer`s (`pausetime 0` & `wait/2`) |
-| Window textures show cut-off pane slivers | `pvglass` panes (`pv_g6` `32×32`, `pv_g8` `32×64`) unanchored or skylight split by floor grid | Keep skylights unsplit and snap glass brushes to whole pane counts anchored at brush edges |
+| Looped ambient/water speaker silent, cuts off, or only audible up close | Stock `world/mov_watr` & `world/stp_watr` are 0 bytes; looped `spawnflags 1` hardcodes `0.003` attenuation (~`413u` max) | Audit stock WAVs ([kingpin-stock-catalog.md](references/kingpin-stock-catalog.md)); for >413u reach, drive two crossfaded triggered speakers (`attenuation 2`) via staggered `func_timer`s (`pausetime 0` & `wait/2`) |
+| Breakable brush (`func_explosive`), raincloud, or `props_*` disappears in DM | Vanilla Kingpin 1.21 strips `func_explosive`, `elements_*`, and almost all `props_*` when `deathmatch 1` | Use DM-safe entities (`light_sconce`/`bulb`/`pendant`/`chandelier`, `light_fire_*`, `smoke_*`, `props_steam_machine`) or the `weapon_blackjack` `"model"` static-prop trick |
+| SP enemies stand passively & never attack on sight | `cast_group >= 2` alone only sets `MEMORY_TYPE_ENEMY`, not `MEMORY_HOSTILE_ENEMY` | Wire hostile turf with `ai_territory` (`moral 7`), `ai_event_hostile`, or trigger -> `targetname` (`cast_use`) + `"localteam"` squad tags |
+| Cashbags print `Counterfeit money! 0 dollars found` or friendly NPC logs missing-name warning | `item_cashbag*` omitted `"currentcash"`, or `cast_group 1` NPC omitted `"name"` | Set explicit `"currentcash"` on cashbags/enemies (primary cash comes from corpses & safes); give every `cast_group 1` character a `"name"` |
+| Center-screen message cuts off mid-sentence, or map title prints only line 2 + `Com_sprintf` overflow | `SCR_DrawCenterString` clips lines past 40 (stock) / 64 (KPX) chars with no auto-wrap; raw CR/LF in `worldspawn "message"` overwrites line 1; SP autosave caps `ENTERING %s` at 32B | Prefer F1 notepad/environmental cues over centerprint; wrap any centerprint explicitly with `\n` every `<= 38` chars; use literal `\n` escape (no raw CR/LF) and keep SP `worldspawn "message"` `<= 22` bytes |
+| Pawn-O-Matic 3D menu clips into side bars, hides Exit behind counter, or shopkeep stands far back | Counter higher than player feet, bars in front of side panels, or `cast_runt` placed too deep | Match retail `pawn_*`: raise player on a `+32u` pad (`feet == counter_top`), put `pawn_o_matic` `64u` ahead at `player_z + 6..12`, keep bars strictly behind the center gap, and place `cast_runt` `25u` behind `pawn_o_matic` (`89u` from player) |
+| Swinging doors slide straight up, diagonal cables/railings look boxy, or brushes z-fight | Hinged door used `func_door`, angled pieces built as stepped boxes, or coplanar brushes overlap | Use `func_door_rotating` + `CONTENTS_ORIGIN` hinge for hinged doors; build angled cables/railings with vertex-sheared 3D prisms; never overlap coplanar brushes |
+| Window, girder, chain, or sign textures look misaligned, broken, or mirrored | Unaligned UVs, baked-in door trim uncropped, wrong Valve-220 `north`/`west` U polarity, or handle on hinge side | Align **all** textures cleanly, crop door-leaf regions (`floors/dr_st_m2` `u=8..64, v=16..126`), flip U on hinge-side door faces, visually audit alpha chain/grate alignment, negate `U` on `north`/`west` signs, and keep skylights whole |
+| Glass panes block sunlight or radiosity bounce stays white outside `main/maps/` | Missing `CONTENTS_TRANSLUCENT` (`0x10000000`) on glass, or relative `-basedir`/`-gamedir` failed to load `.wal`/`.tga` textures | Set `CONTENTS_TRANSLUCENT` on glass brushes and pass full `-gamedir "<kingpin>\main" -path "<kingpin>\main" -filepriority loose` with `-defaultpaths 0` |
 | Vanilla `IBSP` limits exceeded | Planes/verts/faces/leafs > `65536` or brushes > `8192` | Simplify/detail geometry, or compile `-qbism` for KPX |
 
 ---
 
-## Reference Guides
+## Reference Guides & Prefab Library
 
+- **4-Stage Level Production Pipeline (Research -> Concept -> Rough Blockout -> Fine Execution):** [level-production-pipeline.md](references/level-production-pipeline.md)
+- **Level design craft, Romero rules, SP plausibility & MP balance:** [level-design-principles.md](references/level-design-principles.md)
 - **Compiler flags, lighting keys, `.wal_json`, and detail entities:** [ericw-tools.md](references/ericw-tools.md)
 - **Kingpin bitmasks, `worldspawn`, limits, TGA/skybox specs, and hypov8 errata:** [kingpin-engine-and-flags.md](references/kingpin-engine-and-flags.md)
-- **Game mode entities, proven Boiler Room mapping tricks, and VIS/PVS debugging:** [kingpin-modes-and-tricks.md](references/kingpin-modes-and-tricks.md)
+- **Game mode entities, SP/Pawn contracts, proven Boiler Room tricks & VIS debugging:** [kingpin-modes-and-tricks.md](references/kingpin-modes-and-tricks.md)
+- **Stock 52-map catalog, Xatrix presets/idioms, verified audio/textures, & Prefab Library index:** [kingpin-stock-catalog.md](references/kingpin-stock-catalog.md)
+- **Offline Prefab Anchor & Bounding-Box Catalog (`245` prefabs, exact local bounds & mount types):** [prefab_catalog.csv](references/prefab_catalog.csv)
+- **Portable Valve-220 Prefab Library (`245` compiler-verified `.map` modules across 7 categories — `187` verbatim Xatrix retail assemblies + `58` crafted building blocks):** [prefabs/](prefabs/)

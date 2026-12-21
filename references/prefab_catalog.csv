@@ -1,0 +1,246 @@
+category,name,title,mount,z_anchor,min_x,max_x,min_y,max_y,min_z,max_z,span_x,span_y,span_z,brushes,entities,has_origin_pivot
+gameplay,kp_gp_bagman_cash_hopper,Bagman Enclosed Cashdrop Chute & Hopper (DM Safe),floor,bottom_at_0,-48.0,48.0,-16.0,24.0,0.0,112.0,96,40,112,7,dm_cashspawn;light,no
+gameplay,kp_gp_bagman_safe_alcove,Bagman Team Safe Alcove + Grounded Safebag & Bracketed Flags (DM Safe),floor,bottom_at_0,-96.0,96.0,-48.0,64.0,0.0,160.0,192,112,160,7,dm_props_banner;dm_safebag;light,no
+gameplay,kp_gp_burn_barrel,Classic Kingpin Alley Burn Barrel (DM Safe),floor,bottom_at_0,-14.8,14.8,-14.8,14.8,-0.0,124.0,30,30,124,10,func_group;junior;light_fire_med;target_speaker;trigger_hurt_fire,no
+gameplay,kp_gp_digital_clock,Xatrix Working 8-Digit Digital Counter & Control Panel (clock),wall,bottom_at_0,-4.0,4.0,-72.0,72.0,0.0,104.0,8,144,104,15,func_button;target_character,no
+gameplay,kp_gp_electric_fence,Electrified Chain-Link Security Fence + Sparks (DM Safe),floor,bottom_at_0,-64.0,64.0,-6.0,6.0,0.0,132.0,128,12,132,5,func_timer;target_speaker;target_splash;trigger_hurt_electric,no
+gameplay,kp_gp_sp_breakable,SP/Modded Breakable Wood Barricade & Explosive Drum (NOT Vanilla DM!),floor,bottom_at_0,-90.8,56.0,-46.8,6.0,0.0,104.0,147,53,104,7,func_explosive,no
+gameplay,kp_gp_teleporter_pad,Industrial Recessed Teleporter Pad + Destination (DM Safe),floor,bottom_at_0,-40.0,160.0,-40.0,40.0,0.0,36.0,200,80,36,5,lightflare;misc_teleporter;misc_teleporter_dest,no
+gameplay,kp_gp_trash_bin_steel2,Xatrix Open Galvanized Steel Trash / Ash Bin (steel2),floor,bottom_at_0,-16.0,16.0,-16.0,16.0,0.0,16.0,32,32,16,8,worldspawn_only,no
+gameplay,kp_gp_trash_fire_sr1,Xatrix Skid Row Verbatim Burn-Barrel Trash Can Fire (sr1),floor,bottom_at_0,-16.0,16.0,-16.0,16.0,-0.0,124.0,32,32,124,10,junior;light_fire_med;target_speaker;trigger_hurt_fire,no
+gameplay,kp_gp_turbine_hazard_rc4,Xatrix Radio City High-Speed Spinning Vent Turbine Hazard (rc4),ceiling,top_at_0,-56.0,56.0,-56.0,56.0,-28.0,-0.0,112,112,28,10,func_rotating,yes
+gameplay,kp_gp_two_stage_geyser,Two-Stage Hull-Safe Geyser Vent + Mist Collar (DM Safe),wall,straddles_0 (-192..144),-56.0,56.0,-56.0,56.0,-192.0,144.0,112,112,336,14,func_timer;light;props_steam_machine;target_speaker;target_splash;trigger_push,no
+industrial,kp_ind_ac_unit_sr3,Xatrix Rooftop/Wall Air Conditioner Box (sr3),wall,bottom_at_0,-18.6,17.9,-35.0,35.0,0.0,64.0,36,70,64,3,worldspawn_only,no
+industrial,kp_ind_blast_furnace_steel2,Xatrix Steeltown Riveted Iron Blast Furnace & Firebox Grate (steel2),floor,bottom_at_0,-128.0,128.0,-128.0,128.0,-0.0,224.0,256,256,224,16,worldspawn_only,no
+industrial,kp_ind_boiler_unit,Vertical Riveted Factory Boiler + Exhaust Flue (DM Safe),wall,bottom_at_0,-28.0,34.0,-28.0,28.0,0.0,148.0,62,56,148,7,target_speaker,no
+industrial,kp_ind_breaker_switch_sr4,Xatrix Working Wall Electrical Breaker Throw-Switch (sr4),wall,bottom_at_0,-4.0,4.0,-8.0,8.0,0.0,24.0,8,16,24,10,func_button;func_wall,no
+industrial,kp_ind_bulkhead_door_sy1,Xatrix Cargo Ship Working Watertight Bulkhead Door & Frame (sy1),wall,bottom_at_0,-13.0,13.0,-38.0,38.0,0.0,128.0,26,76,128,17,func_door_rotating,yes
+industrial,kp_ind_car_lift_sr4,Xatrix Garage Hydraulic Two-Rail Car Lift (sr4),floor,bottom_at_0,-112.0,112.0,-64.0,64.0,-0.0,136.0,224,128,136,6,worldspawn_only,no
+industrial,kp_ind_catwalk_ladder,Modular Industrial Catwalk + Grate + Climbable Ladder (DM Safe),wall,bottom_at_0,-64.0,64.0,-40.0,36.0,0.0,164.0,128,76,164,27,worldspawn_only,no
+industrial,kp_ind_compressor_teampv,Xatrix Twin-Fin Industrial Air Compressor / Diesel Generator (team_pv),floor,bottom_at_0,-136.0,136.0,-96.0,96.0,0.0,200.0,272,192,200,24,worldspawn_only,no
+industrial,kp_ind_control_console,Xatrix Wall Machinery Gauge & Breaker Console (pv_b),wall,bottom_at_0,-4.0,4.0,-30.0,30.0,0.0,40.0,8,60,40,4,worldspawn_only,no
+industrial,kp_ind_conveyor_belt,Working Industrial Roller Conveyor Belt (DM Safe),floor,bottom_at_0,-96.0,96.0,-24.0,24.0,0.0,36.0,192,48,36,7,func_conveyor;target_speaker,no
+industrial,kp_ind_deck_hatch_sy2,Xatrix Cargo Ship Working Hinged Steel Deck Hatch (sy2),floor,bottom_at_0,-64.0,64.0,-61.0,62.0,-0.0,16.0,128,123,16,14,func_door_rotating,yes
+industrial,kp_ind_exhaust_fan,Xatrix 192u Spinning Subway/Warehouse Exhaust Fan (rc1),wall,bottom_at_0,-96.0,96.0,-96.0,96.0,-0.0,18.0,192,192,18,5,func_rotating,yes
+industrial,kp_ind_freight_lift,Xatrix 40-Brush Industrial Freight Elevator Cab (pv_1),floor,bottom_at_0,-68.0,68.0,-62.0,62.0,0.0,134.0,136,124,134,40,func_lift,no
+industrial,kp_ind_fuse_box,Wall Electrical Breaker / Fuse Box + Steel Conduit (DM Safe),wall,straddles_0 (-64..72),-16.0,16.0,-10.0,-0.0,-64.0,72.0,32,10,136,4,worldspawn_only,no
+industrial,kp_ind_grate_tower,Xatrix Steeltown Angled Hoist Boom & Grate Landing (steel2),floor,bottom_at_0,-104.0,104.0,-112.0,112.0,0.0,256.0,208,224,256,33,worldspawn_only,no
+industrial,kp_ind_low_bench,Xatrix Low Wooden Factory Bench / Skid (steel1),floor,bottom_at_0,-46.0,46.0,-22.0,22.0,0.0,22.0,92,44,22,8,worldspawn_only,no
+industrial,kp_ind_luxury_lift,Xatrix Crystal Palace Marble/Wood Elevator Cab (rcboss1),floor,bottom_at_0,-72.0,72.0,-72.0,72.0,0.0,176.0,144,144,176,27,func_lift,no
+industrial,kp_ind_molten_crucible_steel3,Xatrix Suspended Molten-Steel Foundry Crucible & Hoist Yoke (steel3),ceiling,top_at_0,-136.0,136.0,-62.0,62.0,-288.0,-0.0,272,124,288,32,worldspawn_only,no
+industrial,kp_ind_molten_vat_steel1,Xatrix 12-Sided Riveted Iron Molten-Steel Smelter Vat (steel1),floor,bottom_at_0,-128.0,128.0,-128.0,128.0,0.0,240.0,256,256,240,26,worldspawn_only,no
+industrial,kp_ind_pipe_elbow,Flanged Octagonal Industrial Pipe 90-Degree Elbow (DM Safe),wall,bottom_at_0,-12.9,98.0,-14.0,14.0,-0.0,111.0,111,28,111,7,worldspawn_only,no
+industrial,kp_ind_pipe_manifold,Triple Color-Coded Wall Steam/Chemical Pipe Run (DM Safe),wall,straddles_0 (-20..28),-64.0,64.0,-12.0,-0.0,-20.0,28.0,128,12,48,5,worldspawn_only,no
+industrial,kp_ind_rail_trolley_steel3,Xatrix Foundry Rail-Mounted Steel Flatbed Trolley Cart (steel3),floor,bottom_at_0,-64.0,64.0,-76.0,76.0,0.0,48.0,128,152,48,23,worldspawn_only,no
+industrial,kp_ind_recessed_drain,Recessed Storm Drain Channel + 3D Steel Cross-Bars (DM Safe),ceiling,top_at_0,-68.0,64.0,-20.0,20.0,-16.0,-0.0,132,40,16,23,worldspawn_only,no
+industrial,kp_ind_rooftop_duct,Rooftop Sheet-Metal HVAC Exhaust Hood & Duct (DM Safe),wall,bottom_at_0,-48.0,60.0,-32.0,32.0,0.0,54.0,108,64,54,4,target_speaker,no
+industrial,kp_ind_sewer_gate,Xatrix Iron-Bar Sewer Culvert Gate (sewer),floor,bottom_at_0,-1.0,1.0,-32.0,32.0,0.0,72.0,2,64,72,8,worldspawn_only,no
+industrial,kp_ind_ship_gangplank_sy1,Xatrix Shipyard Grated Ship Boarding Gangplank & Landing (sy1),floor,bottom_at_0,-68.0,68.0,-188.0,188.0,0.0,172.0,136,376,172,26,func_wall,no
+industrial,kp_ind_spigot_tank_sr2,Xatrix 16-Sided Horizontal Steel Spigot Tank (sr2),floor,bottom_at_0,-16.0,16.0,-46.0,46.0,0.0,34.0,32,92,34,9,worldspawn_only,no
+industrial,kp_ind_station_lift,Xatrix Radio City Station Elevator Cab (rc4),floor,bottom_at_0,-64.0,64.0,-96.0,96.0,0.0,136.0,128,192,136,16,func_lift,no
+industrial,kp_ind_steam_valve_teampv,Xatrix 3D Steam Pipe Manifold & Red Handwheel Valve (team_pv),wall,bottom_at_0,-28.0,28.0,-21.0,21.0,0.0,73.0,56,42,73,17,worldspawn_only,no
+industrial,kp_ind_switch_levers_ty4,Xatrix Trainyards Working 3-Lever Switch-Tower Control Console (ty4),wall,bottom_at_0,-76.0,76.0,-16.0,16.0,0.0,32.0,152,32,32,25,func_door_rotating,yes
+industrial,kp_ind_tank_horiz,Xatrix Horizontal Cylindrical Fuel Tank on Cradles (steel1),floor,bottom_at_0,-80.0,80.0,-48.0,48.0,0.0,108.0,160,96,108,5,worldspawn_only,no
+industrial,kp_ind_tank_silo,Xatrix 18-Sided Giant Vertical Industrial Silo (ty2),floor,bottom_at_0,-128.0,128.0,-128.0,128.0,-0.0,232.0,256,256,232,1,worldspawn_only,no
+industrial,kp_ind_transformer_steel2,Xatrix Steeltown High-Voltage Electrical Transformer Bank (steel2),floor,bottom_at_0,-76.0,76.0,-236.0,236.0,0.0,112.0,152,472,112,33,worldspawn_only,no
+industrial,kp_ind_turbine_gen_pvb,Xatrix Working Spinning Industrial Turbine Generator (pv_b),floor,bottom_at_0,-160.0,160.0,-72.0,72.0,0.0,272.0,320,144,272,23,func_rotating,yes
+industrial,kp_ind_valve_wheel_ty1,Xatrix Trainyards Working Rotating Pipeline Valve Handwheel (ty1),wall,bottom_at_0,-16.0,16.0,-10.0,10.0,0.0,32.0,32,20,32,14,func_door_rotating,yes
+industrial,kp_ind_wall_ladder_kpdm3,Xatrix Climbable Wall-Mounted Steel Rung Ladder (kpdm3),wall,bottom_at_0,-4.0,4.0,-18.0,18.0,0.0,175.0,8,36,175,12,worldspawn_only,no
+industrial,kp_ind_water_tower_rc3,Xatrix Radio City 18-Sided Elevated Rooftop Water Tower (rc3),floor,bottom_at_0,-96.0,96.0,-96.0,96.0,-0.0,384.0,192,192,384,5,worldspawn_only,no
+industrial,kp_ind_workbench_steel,Xatrix Steeltown Sheet-Metal Work Table (steel2),floor,bottom_at_0,-30.0,30.0,-62.0,62.0,0.0,38.0,60,124,38,8,worldspawn_only,no
+industrial,kp_ind_workbench_wood,Xatrix Heavy Wooden Factory Workbench (steel1),floor,bottom_at_0,-62.0,62.0,-30.0,30.0,0.0,38.0,124,60,38,8,worldspawn_only,no
+interiors,kp_int_armchair_sr2,Xatrix Skid Row Upholstered Living-Room Armchair (sr2),floor,bottom_at_0,-30.0,30.0,-30.0,30.0,-0.0,48.0,60,60,48,15,worldspawn_only,no
+interiors,kp_int_artdeco_column,Art Deco Marble & Brass Lobby Column (DM Safe),floor,bottom_at_0,-22.0,22.0,-22.0,22.0,0.0,192.0,44,44,192,5,worldspawn_only,no
+interiors,kp_int_bar_back_shelf,"Nautical Wood Back-Bar Cabinet & Mirror Frame (96x24x96, DM Safe)",wall,bottom_at_0,-50.0,50.0,-14.0,12.0,0.0,98.0,100,26,98,8,worldspawn_only,no
+interiors,kp_int_bar_cooler_wide,"Wide Stainless Under-Counter Bar Beer Cooler (72x28x38, DM Safe)",floor,bottom_at_0,-36.0,36.0,-14.0,14.0,0.0,38.0,72,28,38,8,light,no
+interiors,kp_int_bar_corner_seat,Xatrix Wooden Bar Corner Booth Seat (bar_sy),floor,bottom_at_0,-25.0,25.0,-24.0,25.0,0.3,52.0,50,49,52,10,worldspawn_only,no
+interiors,kp_int_bar_counter,L-Shaped Noir Bar Counter with Footrail (DM Safe),floor,bottom_at_0,-84.0,84.0,-40.0,60.0,0.0,44.0,168,100,44,5,worldspawn_only,no
+interiors,kp_int_bar_fridge_tall,"Tall Glass-Front Club Beverage Fridge (40x32x84, DM Safe)",floor,bottom_at_0,-20.0,20.0,-16.0,16.0,0.0,84.0,40,32,84,8,light;target_speaker,no
+interiors,kp_int_bar_sign_frame,Xatrix Backlit Bar Wall Sign Frame (bar_rc),wall,bottom_at_0,-33.0,33.0,-2.0,3.0,0.0,64.0,66,5,64,3,worldspawn_only,no
+interiors,kp_int_bar_stool,Cushioned Noir Barstool with Chrome Footring (DM Safe),floor,bottom_at_0,-9.2,9.2,-9.2,9.2,-0.0,33.0,18,18,33,4,worldspawn_only,no
+interiors,kp_int_barrel_bar_barpv,Xatrix Club Swank Barrel Dive-Bar Counter & 3-Tap Beer Dispenser (bar_pv),wall,bottom_at_0,-70.0,70.0,-128.0,128.0,-0.0,59.0,140,256,59,24,func_wall,no
+interiors,kp_int_beer_tap_barst,Xatrix Boiler Room 3-Tap Chrome Draft Beer Tower (bar_st),wall,bottom_at_0,-25.6,25.6,-8.0,7.6,0.0,32.0,51,16,32,12,func_wall,no
+interiors,kp_int_beer_taps_bar_sr,Xatrix Triple Draft Beer Tap Tower & Drip Tray (bar_sr),wall,bottom_at_0,-25.6,25.6,-8.0,7.6,0.0,32.0,51,16,32,12,func_wall,no
+interiors,kp_int_blueprint_table_syh,Xatrix Shipyard Blueprint Drafting Table & Twin Stools (sy_h),floor,bottom_at_0,-64.0,64.0,-64.0,64.0,-0.0,33.0,128,128,33,28,worldspawn_only,no
+interiors,kp_int_bookshelf_art,Xatrix Framed Office Bookshelf & Painting (kpcut1),wall,bottom_at_0,-3.0,3.0,-64.0,64.0,-0.0,64.0,6,128,64,5,worldspawn_only,no
+interiors,kp_int_bookshelf_pv1,Xatrix Loaded 4-Tier Wooden Office Bookshelf (pv_1),wall,bottom_at_0,-50.0,50.0,-20.0,20.0,0.0,126.0,100,40,126,12,worldspawn_only,no
+interiors,kp_int_booth_bar_rc,Xatrix Club Typhoon Curved Upholstered Lounge Booth (bar_rc),floor,bottom_at_0,-89.0,88.0,-48.0,48.0,-0.0,48.0,177,96,48,38,worldspawn_only,no
+interiors,kp_int_boss_desk_kpcut4,Xatrix Cutscene Boss Executive Desk & Swivel Chair (kpcut4),floor,bottom_at_0,-52.0,52.0,-64.0,64.0,0.0,56.0,104,128,56,14,worldspawn_only,no
+interiors,kp_int_ceiling_fan,Spinning Bar / Warehouse Ceiling Fan (DM Safe),ceiling,top_at_0,-64.0,64.0,-64.0,64.0,-28.0,-0.0,128,128,28,8,func_rotating,yes
+interiors,kp_int_cinder_shelf_sr2,Xatrix Skid Row Cinderblock & Plank Apartment Shelf (sr2),wall,bottom_at_0,-39.0,39.0,-10.0,9.0,0.0,36.0,78,19,36,26,worldspawn_only,no
+interiors,kp_int_club_table,Xatrix Metallic Club Cocktail Table (bar_rc),floor,bottom_at_0,-24.0,24.0,-24.0,24.0,0.0,34.0,48,48,34,4,worldspawn_only,no
+interiors,kp_int_couch_kpcut4,Xatrix Cutscene 19-Brush Upholstered Leather Couch (kpcut4),floor,bottom_at_0,-25.0,25.0,-64.0,64.0,0.0,54.0,50,128,54,19,worldspawn_only,no
+interiors,kp_int_deco_balustrade,Xatrix Crystal Palace Bowed Art Deco Balcony Balustrade (rcboss1),floor,bottom_at_0,-96.0,96.0,-20.0,20.0,0.0,108.0,192,40,108,7,worldspawn_only,no
+interiors,kp_int_deco_elev_portal,Xatrix Crystal Palace Working Art Deco Elevator Portal & Doors (rcboss1),wall,bottom_at_0,-24.0,24.0,-96.0,96.0,0.0,160.0,48,192,160,23,func_button;func_door;func_wall,no
+interiors,kp_int_deco_medallion,Xatrix Crystal Palace Sculpted Art Deco Wall Medallion (kpdm5),wall,bottom_at_0,-32.0,32.0,-8.0,8.0,0.0,115.0,64,16,115,8,worldspawn_only,no
+interiors,kp_int_deco_skylight_dome,Xatrix Crystal Palace Art Deco Domed Ceiling Coffer & Skylight (team_towers),ceiling,top_at_0,-128.0,128.0,-128.0,128.0,-160.0,0.0,256,256,160,16,worldspawn_only,no
+interiors,kp_int_deco_stained_window,Xatrix Crystal Palace Arched Art Deco Stained-Glass Window Bay (kpdm5),wall,bottom_at_0,-144.0,144.0,-32.0,32.0,0.0,256.0,288,64,256,10,worldspawn_only,no
+interiors,kp_int_diner_booth,Upholstered Bar / Diner Booth & Table Set (DM Safe),floor,bottom_at_0,-42.0,42.0,-48.0,48.0,0.0,48.0,84,96,48,7,worldspawn_only,no
+interiors,kp_int_diner_table_sr2,Xatrix Retro Chrome-Trimmed Round Cafe Table (sr2),floor,bottom_at_0,-52.0,52.0,-52.0,52.0,0.0,36.0,104,104,36,17,worldspawn_only,no
+interiors,kp_int_dresser_sr2,Xatrix Working Two-Drawer Wooden Dresser w/ Book (sr2),floor,bottom_at_0,-12.0,12.0,-26.0,26.0,0.0,50.0,24,52,50,20,func_door,no
+interiors,kp_int_file_cabinets,Xatrix Steel Filing Cabinet Bank (pv_boss),wall,bottom_at_0,-68.5,68.0,-32.0,32.0,-0.0,64.0,137,64,64,3,worldspawn_only,no
+interiors,kp_int_file_desk_steel1,Xatrix Working Steel Office Desk with 4 Sliding Metal Drawers (steel1),floor,bottom_at_0,-28.0,28.0,-64.0,64.0,-0.0,34.0,56,128,34,28,func_door,no
+interiors,kp_int_fridge_pvh,Xatrix Poisonville 14-Brush Kitchen Refrigerator (pv_h),floor,bottom_at_0,-18.0,18.0,-24.0,24.0,-0.0,88.0,36,48,88,14,worldspawn_only,no
+interiors,kp_int_fridge_sr2,Xatrix Skid Row 14-Brush Open-Shelf Refrigerator (sr2),wall,bottom_at_0,-24.0,24.0,-20.0,20.0,0.0,88.0,48,40,88,14,worldspawn_only,no
+interiors,kp_int_high_tank_toilet_sy,Xatrix Salty Dog Vintage High-Tank Porcelain Toilet (bar_sy),floor,bottom_at_0,-22.0,22.0,-20.0,20.0,-0.0,118.0,44,40,118,24,func_wall,no
+interiors,kp_int_liquor_cabinet_barst,Xatrix Boiler Room Back-Bar Mahogany Liquor Cabinet & Bottles (bar_st),wall,bottom_at_0,-96.0,96.0,-24.0,24.0,0.0,184.0,192,48,184,15,worldspawn_only,no
+interiors,kp_int_liquor_shelf,Illuminated Back-Bar Liquor Bottle Shelf (DM Safe),wall,bottom_at_0,-64.0,64.0,-14.0,12.0,0.0,96.0,128,26,96,7,light,no
+interiors,kp_int_locker_bank,"Triple Steel Locker Bank (96x24x96, DM Safe)",floor,bottom_at_0,-48.0,48.0,-12.0,12.0,0.0,96.0,96,24,96,3,worldspawn_only,no
+interiors,kp_int_lockers_sr3,Xatrix Open-Door Industrial Steel Locker Bank (sr3),wall,bottom_at_0,-80.0,80.0,-12.0,12.0,0.0,128.0,160,24,128,13,worldspawn_only,no
+interiors,kp_int_office_desk,"Executive Noir Wood Office Desk (80x44x32, DM Safe)",floor,bottom_at_0,-40.0,40.0,-22.0,22.0,0.0,32.0,80,44,32,4,worldspawn_only,no
+interiors,kp_int_paint_rack_sr2,Xatrix Splintered Wooden Workshop Paint-Can Rack (sr2),floor,bottom_at_0,-12.0,12.0,-66.0,66.0,-0.0,100.0,24,132,100,29,func_wall,no
+interiors,kp_int_pawn_cage,Pawn-O-Matic Security Counter & Teller Grille (DM Safe),floor,bottom_at_0,-68.0,68.0,-24.0,24.0,0.0,104.0,136,48,104,7,worldspawn_only,no
+interiors,kp_int_pinball_kpcut4,Xatrix Cutscene 16-Brush Pinball Table (kpcut4),floor,bottom_at_0,-24.0,24.0,-54.0,54.0,-0.0,84.0,48,108,84,16,worldspawn_only,no
+interiors,kp_int_pinball_machine,Backlit Bar Arcade Pinball Machine (DM Safe),floor,bottom_at_0,-16.0,16.0,-28.0,28.0,0.0,64.0,32,56,64,6,worldspawn_only,no
+interiors,kp_int_pool_table,"Kingpin Bar Pool / Billiards Table (104x56x34, DM Safe)",floor,bottom_at_0,-52.0,52.0,-28.0,28.0,0.0,34.0,104,56,34,9,worldspawn_only,no
+interiors,kp_int_restroom_door_bar_sr,Xatrix Swinging Bar Restroom Door w/ Men's Plaque (bar_sr),wall,bottom_at_0,-35.0,35.0,-8.0,8.0,0.0,112.0,70,16,112,6,func_door_rotating,yes
+interiors,kp_int_safe_kpcut1,Xatrix Cutscene Working Wall Safe + Swinging Door (kpcut1),wall,bottom_at_0,-37.0,37.0,-33.0,33.0,0.0,64.0,74,66,64,7,func_door_rotating,yes
+interiors,kp_int_safe_sr1,Xatrix Skid Row Free-Standing Steel Safe + Swinging Door (sr1),wall,bottom_at_0,-46.0,46.0,-45.0,45.0,0.0,64.0,92,90,64,7,func_door_rotating,yes
+interiors,kp_int_salty_dog_bar_sy,"Xatrix Salty Dog Nautical U-Bar, Canopy, Beer Taps & Gate (bar_sy)",wall,bottom_at_0,-124.0,124.0,-136.0,136.0,0.0,176.0,248,272,176,82,func_door_rotating,yes
+interiors,kp_int_sand_urn_sr1,Xatrix Lobby Standing Sand Urn / Ashtray (sr1),floor,bottom_at_0,-8.0,8.0,-8.0,8.0,-0.0,36.0,16,16,36,13,worldspawn_only,no
+interiors,kp_int_ship_bunks_sy2,Xatrix Cargo Ship Crew Quarters Double Bunk Beds & Lockers (sy2),floor,bottom_at_0,-24.0,24.0,-152.0,152.0,0.0,192.0,48,304,192,31,worldspawn_only,no
+interiors,kp_int_ship_table,Xatrix Round Pipe-and-Wood Bar Table (bar_sy),wall,bottom_at_0,-32.0,32.0,-32.0,32.0,0.2,15.0,64,64,15,15,worldspawn_only,no
+interiors,kp_int_sink_bar_sr,Xatrix Restroom Porcelain Wall Sink w/ Faucet & P-Trap (bar_sr),wall,bottom_at_0,-12.0,12.0,-20.0,20.0,0.0,26.0,24,40,26,17,worldspawn_only,no
+interiors,kp_int_station_luggage,Xatrix Stacked Station Trunks & Luggage (rc1),floor,bottom_at_0,-56.0,56.0,-20.0,20.0,0.0,34.0,112,40,34,3,worldspawn_only,no
+interiors,kp_int_steel_desk_rival,Xatrix Industrial Steel Executive Desk with Twin Pedestals (team_rival),floor,bottom_at_0,-64.0,64.0,-28.0,28.0,0.0,39.0,128,56,39,14,worldspawn_only,no
+interiors,kp_int_stool_bar_sr,Xatrix Skid Row Classic Wooden Barstool (bar_sr),floor,bottom_at_0,-20.0,20.0,-18.0,19.0,0.0,40.0,40,37,40,3,worldspawn_only,no
+interiors,kp_int_stove_sr1,Xatrix Skid Row 13-Brush Apartment Gas Stove (sr1),floor,bottom_at_0,-19.0,19.0,-19.0,19.0,0.0,56.0,38,38,56,13,worldspawn_only,no
+interiors,kp_int_subway_console_rc1,Xatrix Radio City Subway Dispatch & Ticket Console (rc1),floor,bottom_at_0,-32.0,32.0,-96.0,96.0,-0.0,96.0,64,192,96,9,worldspawn_only,no
+interiors,kp_int_toilet_bar_sr,Xatrix Restroom Porcelain Toilet & Cistern Tank (bar_sr),floor,bottom_at_0,-20.0,20.0,-28.0,28.0,0.0,44.0,40,56,44,17,func_wall,no
+interiors,kp_int_toilet_pvh,Xatrix Poisonville Porcelain Toilet + Working Hinged Lid (pv_h),floor,bottom_at_0,-20.0,20.0,-28.0,28.0,-0.0,36.0,40,56,36,28,func_door_rotating;func_wall,yes
+interiors,kp_int_typhoon_bar,Xatrix Club Typhoon Curved Art Deco Bar Counter & Beer Taps (bar_rc),wall,bottom_at_0,-192.0,192.0,-72.0,72.0,0.0,63.0,384,144,63,33,func_wall,no
+interiors,kp_int_urinal_sr2,Xatrix Restroom Porcelain Wall Urinal & Drain (sr2),wall,bottom_at_0,-16.0,16.0,-7.0,7.0,0.0,56.0,32,14,56,9,worldspawn_only,no
+interiors,kp_int_wall_map_kpcut4,Xatrix Framed Kingpin City Strategy Wall Map (kpcut4),wall,bottom_at_0,-52.0,52.0,-2.0,1.0,0.0,104.0,104,3,104,5,worldspawn_only,no
+interiors,kp_int_wall_payphone,Xatrix Wall-Mounted Steel Payphone Box (bar_rc),wall,bottom_at_0,-4.0,4.0,-10.0,10.0,0.0,32.0,8,20,32,4,worldspawn_only,no
+interiors,kp_int_wood_chair_sr1,Xatrix Skid Row 7-Brush Wooden Chair (sr1),floor,bottom_at_0,-14.0,15.0,-14.0,14.0,0.0,52.0,29,28,52,7,worldspawn_only,no
+interiors,kp_int_wood_table_sr1,Xatrix Skid Row Wooden Dining Table w/ Ashtray (sr1),floor,bottom_at_0,-32.0,32.0,-68.0,68.0,0.0,38.0,64,136,38,10,worldspawn_only,no
+lighting,kp_lgt_alley_lamp_sr2,Xatrix Skid Row Steel Alley Pedestal Lamp (sr2),floor,bottom_at_0,-10.0,10.0,-10.0,10.0,0.0,116.0,20,20,116,11,worldspawn_only,no
+lighting,kp_lgt_boulevard_lamp_rc5,Xatrix Radio City Double-Arm Boulevard Streetlamp Post (rc5),floor,bottom_at_0,-80.0,80.0,-8.0,8.0,-0.0,308.0,160,16,308,5,worldspawn_only,no
+lighting,kp_lgt_caged_flood_ty3,Xatrix Trainyards 22-Brush Caged Industrial Floodlight (ty3),ceiling,top_at_0,-13.0,13.0,-10.0,10.0,-28.0,0.0,26,20,28,22,worldspawn_only,no
+lighting,kp_lgt_caged_mill_lamp,Xatrix Steeltown Caged Hanging Foundry Light (steel1),ceiling,top_at_0,-16.0,16.0,-16.0,16.0,-43.0,0.0,32,32,43,11,worldspawn_only,no
+lighting,kp_lgt_caged_sewer_lamp,Xatrix Caged Industrial Sewer Pendant Light (sewer),ceiling,top_at_0,-16.0,16.0,-16.0,16.0,-44.0,-0.0,32,32,44,10,worldspawn_only,no
+lighting,kp_lgt_chain_bar_lamp,Xatrix Boiler Room Chain-Hung Bar/Pool Light (bar_st),ceiling,top_at_0,-16.0,16.0,-64.0,64.0,-101.0,0.0,32,128,101,5,worldspawn_only,no
+lighting,kp_lgt_club_pendant_rc,Xatrix Club Typhoon Hanging Chrome & Steel Pendant Lamp (bar_rc),ceiling,top_at_0,-16.0,16.0,-16.0,16.0,-96.0,0.0,32,32,96,12,func_wall,no
+lighting,kp_lgt_deco_sconce_towers,Xatrix Crystal Palace Tiered Art Deco Wall Sconce (team_towers),wall,bottom_at_0,-8.0,8.0,-8.0,8.0,-0.0,32.0,16,16,32,4,worldspawn_only,no
+lighting,kp_lgt_desk_lamp_sr3,Xatrix Gooseneck Metal Desk / Workbench Lamp (sr3),floor,bottom_at_0,-13.0,12.0,-5.0,5.0,0.0,21.0,25,10,21,8,func_wall,no
+lighting,kp_lgt_dm_models_kit,All 5 Vanilla-DM-Safe Stock 3D Light Fixture Models Kit (DM Safe),floor,bottom_at_0,-160.0,160.0,-20.0,8.0,0.0,128.0,320,28,128,1,light_bulb;light_chandelier;light_deco_sconce;light_pendant;light_sconce,no
+lighting,kp_lgt_exit_sign_bar_sr,Xatrix 25-Brush 3D Illuminated EXIT Doorway Sign (bar_sr),wall,bottom_at_0,-16.0,16.0,-1.0,1.0,0.0,16.0,32,2,16,25,worldspawn_only,no
+lighting,kp_lgt_fluorescent_clipped,Ceiling Fluorescent Fixture + Anti-Snag Clip Frustum (DM Safe),ceiling,top_at_0,-76.0,76.0,-20.0,20.0,-22.0,-0.0,152,40,22,2,light;target_speaker,no
+lighting,kp_lgt_gooseneck_dm4,Xatrix Industrial Wall-Arm Gooseneck Factory Lamp (kpdm4),ceiling,top_at_0,-40.0,40.0,-16.0,16.0,-33.0,-0.0,80,32,33,12,worldspawn_only,no
+lighting,kp_lgt_office_pendant_kpcut4,Xatrix Cutscene Octagonal Metal Pendant Lamp (kpcut4),ceiling,top_at_0,-13.0,13.0,-13.0,13.0,-53.0,0.0,26,26,53,12,func_wall,no
+lighting,kp_lgt_recessed_ty2,Xatrix Recessed Trainyard Ceiling Light Box (ty2),ceiling,top_at_0,-10.0,10.0,-10.0,10.0,-14.0,-0.0,20,20,14,21,worldspawn_only,no
+lighting,kp_lgt_shop_fluorescent_dm2,Xatrix Chain-Hung Warehouse Fluorescent Shop Light (kpdm2),ceiling,top_at_0,-64.0,64.0,-16.0,16.0,-52.0,-0.0,128,32,52,5,worldspawn_only,no
+lighting,kp_lgt_streetlamp_post,Noir Urban Streetlamp Post + Amber Flare + Junior (DM Safe),floor,bottom_at_0,-12.0,56.0,-12.0,12.0,0.0,196.0,68,24,196,6,junior;light;lightflare,no
+lighting,kp_lgt_track_post_rc4,Xatrix Radio City Illuminated Track Light Post (rc4),floor,bottom_at_0,-12.0,12.0,-12.0,12.0,0.0,152.0,24,24,152,9,worldspawn_only,no
+urban,kp_urb_barbed_fence,Chain-Link Security Fence + Angled Barbed-Wire Top (DM Safe),floor,bottom_at_0,-64.0,64.0,-10.0,3.0,0.0,156.0,128,13,156,7,worldspawn_only,no
+urban,kp_urb_barred_door_pvb,Xatrix Working Heavy Iron-Barred Security Door (pv_b),wall,bottom_at_0,-8.0,8.0,-35.0,35.0,0.0,112.0,16,70,112,14,func_door_rotating,yes
+urban,kp_urb_billboard_china,Xatrix Rooftop Steel Truss Chinatown Billboard (rc4),ceiling,bottom_at_0,-37.0,37.0,-126.0,126.0,0.0,188.0,74,252,188,4,worldspawn_only,no
+urban,kp_urb_billboard_dragon,Xatrix Rooftop Steel Truss Dragon Billboard (rc4),ceiling,bottom_at_0,-36.0,37.0,-124.0,124.0,-0.0,256.0,73,248,256,6,worldspawn_only,no
+urban,kp_urb_brick_archway,Chamfered Brick Urban Alley Archway (DM Safe),floor,bottom_at_0,-84.0,84.0,-20.0,20.0,0.0,148.0,168,40,148,8,worldspawn_only,no
+urban,kp_urb_bus_stop_rc4,Xatrix Radio City Street Bus Stop Sign Post (rc4),wall,bottom_at_0,-48.0,48.0,-8.0,8.0,0.0,111.0,96,16,111,3,worldspawn_only,no
+urban,kp_urb_callbox_panel,Xatrix Recessed Steel Wall Callbox / Intercom (bar_rc),wall,bottom_at_0,-44.0,44.0,-2.0,2.0,0.0,72.0,88,4,72,6,worldspawn_only,no
+urban,kp_urb_callbox_sr1,Xatrix Working Street Intercom Callbox w/ Conduit (sr1),floor,bottom_at_0,-5.0,4.0,-20.0,20.0,0.0,43.0,9,40,43,16,func_button,no
+urban,kp_urb_chain_gate_ty2,Xatrix Trainyards Working Double Chain-Link Yard Gate (ty2),floor,bottom_at_0,-69.0,70.0,-8.0,8.0,0.0,112.0,139,16,112,20,func_door_rotating,yes
+urban,kp_urb_chinatown_lanterns,Xatrix Chinatown 3-Tier Angled Hanging Neon Lanterns (rc4),ceiling,top_at_0,-25.0,25.0,-25.0,25.0,-192.0,-0.0,50,50,192,3,worldspawn_only,no
+urban,kp_urb_crossing_gate_ty2,Xatrix Trainyards Working Railroad Crossing Gate & Signal (ty2),wall,bottom_at_0,-154.0,154.0,-8.0,8.0,0.0,144.0,308,16,144,14,func_door_rotating,yes
+urban,kp_urb_danger_fence_pv1,Xatrix 3-Bay Barbed-Wire Security Fence + Danger Sign (pv_1),wall,bottom_at_0,-192.0,192.0,-8.0,8.0,0.0,159.9,384,16,160,15,worldspawn_only,no
+urban,kp_urb_deco_arch_kpdm5,Xatrix Crystal Palace 22-Brush Stepped Art Deco Archway (kpdm5),floor,bottom_at_0,-128.0,128.0,-24.0,24.0,0.0,240.0,256,48,240,22,worldspawn_only,no
+urban,kp_urb_double_door,Paired Swinging Double Doors + VIS Areaportal (DM Safe),wall,bottom_at_0,-72.0,72.0,-8.0,8.0,0.0,120.0,144,16,120,8,func_areaportal;func_door_rotating,yes
+urban,kp_urb_dumpster_crates,Urban Alley Dumpster & Edge-Fitted Crate Stack (DM Safe),floor,bottom_at_0,-82.0,136.0,-32.0,32.0,0.0,112.0,218,64,112,9,worldspawn_only,no
+urban,kp_urb_dumpster_rc4,Xatrix Radio City Hollow Open-Lid Alley Dumpster (rc4),floor,bottom_at_0,-64.0,64.0,-32.0,32.0,0.0,130.0,128,64,130,7,worldspawn_only,no
+urban,kp_urb_dumpster_sr1,Xatrix Skid Row Hollow Open-Lid Alley Dumpster (sr1),floor,bottom_at_0,-32.0,32.0,-64.0,64.0,0.0,130.0,64,128,130,7,worldspawn_only,no
+urban,kp_urb_dumpster_tall,Xatrix Radio City Stacked Wood Crate Pile (rc4),floor,bottom_at_0,-32.0,32.0,-64.0,64.0,0.0,130.0,64,128,130,7,worldspawn_only,no
+urban,kp_urb_fire_escape_1,Xatrix Radio City Exterior Steel Fire Escape (rc2),floor,bottom_at_0,-112.0,112.0,-52.0,52.0,0.0,164.0,224,104,164,14,worldspawn_only,no
+urban,kp_urb_fire_escape_2,Xatrix Two-Story Exterior Fire Escape & Stairs (rc2),structural,bottom_at_0,-52.0,52.0,-112.0,112.0,0.0,276.0,104,224,276,14,worldspawn_only,no
+urban,kp_urb_firehose_box_sy1,Xatrix Shipyard Wall-Mounted Fire-Hose Cabinet (sy1),wall,bottom_at_0,-24.0,24.0,-8.0,8.0,0.0,48.0,48,16,48,9,worldspawn_only,no
+urban,kp_urb_framed_window,Zero-Sliver Industrial Window Bay + 3D Steel Mullions (DM Safe),wall,straddles_0 (-8..136),-72.0,72.0,-8.0,8.0,-8.0,136.0,144,16,144,9,worldspawn_only,no
+urban,kp_urb_helipad_rcboss2,Xatrix Crystal Palace Rooftop (H) Helipad & Beacons (rcboss2),floor,bottom_at_0,-288.0,287.0,-256.0,256.0,0.0,40.0,575,512,40,8,worldspawn_only,no
+urban,kp_urb_iron_cell_bars,Iron Security / Jail Cell Bar Wall (DM Safe),wall,bottom_at_0,-64.0,64.0,-4.0,4.0,0.0,112.0,128,8,112,5,worldspawn_only,no
+urban,kp_urb_jersey_barrier,"Concrete Street Jersey Barrier (DM Crouch Cover, DM Safe)",floor,bottom_at_0,-48.0,48.0,-12.0,12.0,0.0,36.0,96,24,36,4,worldspawn_only,no
+urban,kp_urb_kiosk_booth,"Station Ticket / Security Guard Booth Kiosk (80x80x104, DM Safe)",floor,bottom_at_0,-48.0,48.0,-48.0,48.0,0.0,104.0,96,96,104,12,light,no
+urban,kp_urb_lattice_tower_ty2,Xatrix Trainyards Steel Lattice Gantry Pier & Floodlight (ty2),floor,bottom_at_0,-128.0,128.0,-47.0,47.0,0.0,320.0,256,94,320,8,worldspawn_only,no
+urban,kp_urb_lighthouse_syh,Xatrix Shipyard Octagonal Harbor Lighthouse Tower (sy_h),floor,bottom_at_0,-130.0,130.0,-130.0,130.0,0.0,600.0,260,260,600,13,worldspawn_only,no
+urban,kp_urb_loading_dock,Concrete Truck Loading Dock Bay + Bumpers & Bollards (DM Safe),floor,bottom_at_0,-80.0,80.0,-20.6,80.0,0.0,44.0,160,101,44,6,worldspawn_only,no
+urban,kp_urb_neon_blade_rc3,Xatrix Radio City Animated Hanging Neon Blade Sign (rc3),ceiling,top_at_0,-1.0,1.0,-32.0,32.0,-88.0,-0.0,2,64,88,4,worldspawn_only,no
+urban,kp_urb_neon_jax_sr2,Xatrix Vertical Corner Neon JAX Bar & Martini Sign (sr2),wall,bottom_at_0,-22.0,22.0,-23.0,22.1,0.0,192.0,44,45,192,4,worldspawn_only,no
+urban,kp_urb_neon_marquee_rc3,Xatrix Radio City Circular Neon Marquee & Spinning Crown (rc3),wall,bottom_at_0,-129.0,129.0,-129.0,129.0,-0.0,252.0,258,258,252,20,func_rotating;func_wall,yes
+urban,kp_urb_newsstand_rc3,Xatrix Radio City Street Wooden Newsstand & Magazine Rack (rc3),floor,bottom_at_0,-12.0,12.0,-96.0,96.0,-0.0,128.0,24,192,128,18,worldspawn_only,no
+urban,kp_urb_park_bench,Slatted Wooden Street / Subway Bench (DM Safe),floor,bottom_at_0,-40.0,40.0,-12.0,12.0,0.0,36.0,80,24,36,8,worldspawn_only,no
+urban,kp_urb_pawn_sign,Illuminated Hanging Pawn-O-Matic Blade Sign (DM Safe),ceiling,straddles_0 (-28..28),0.0,104.0,-4.0,4.0,-28.0,28.0,104,8,56,3,target_speaker,no
+urban,kp_urb_phone_booth_rc4,Xatrix Radio City Payphone Canopy Kiosk (rc4),wall,bottom_at_0,-32.0,32.0,-32.0,32.0,0.0,84.0,64,64,84,11,worldspawn_only,no
+urban,kp_urb_plank_fence_sr1,Xatrix Skid Row Patchwork Wooden Alley Plank Fence (sr1),floor,bottom_at_0,-192.0,192.0,-6.0,6.0,0.0,128.0,384,12,128,18,worldspawn_only,no
+urban,kp_urb_radio_tower_rc3,Xatrix Radio City Rooftop Steel Radio Mast & Beacon (rc3),floor,bottom_at_0,-32.0,32.0,-32.0,32.0,0.0,192.0,64,64,192,9,worldspawn_only,no
+urban,kp_urb_railroad_track,"Modular Trainyard Railroad Track Section (256u, DM Safe)",floor,bottom_at_0,-128.0,128.0,-56.0,56.0,0.0,12.0,256,112,12,13,worldspawn_only,no
+urban,kp_urb_rc_column_frame,Xatrix Radio City Exterior Steel Staircase (rc4),structural,bottom_at_0,-80.0,80.0,-94.0,94.0,0.0,164.0,160,188,164,12,worldspawn_only,no
+urban,kp_urb_rotating_sign,Xatrix Spinning Rooftop Street Sign (rc4),wall,bottom_at_0,-8.0,8.0,-32.0,32.0,0.0,64.0,16,64,64,2,func_rotating,yes
+urban,kp_urb_sawhorse_rc4,Xatrix Radio City Steel Street Barricade Sawhorse (rc4),floor,bottom_at_0,-14.0,14.0,-40.0,40.0,0.0,40.0,28,80,40,7,worldspawn_only,no
+urban,kp_urb_shack_sr1_leanto,Xatrix Skid Row Corrugated-Tin & Scrap-Wood Bum Shack (sr1),floor,bottom_at_0,-81.0,81.0,-35.0,35.0,-0.0,106.0,162,70,106,12,worldspawn_only,no
+urban,kp_urb_shack_sr1_tall,Xatrix Skid Row Tall Corrugated-Metal Bum Shelter (sr1),floor,bottom_at_0,-67.9,68.0,-88.0,88.0,0.0,136.0,136,176,136,10,worldspawn_only,no
+urban,kp_urb_shack_sr2_gabled,Xatrix Walk-In Gabled Corrugated Metal Shed (sr2),floor,bottom_at_0,-104.0,104.0,-104.0,104.0,0.0,197.3,208,208,197,12,worldspawn_only,no
+urban,kp_urb_sign_blanco_teampv,Xatrix Illuminated Blanco Chemical Signboard + Dual Floodlights (team_pv),wall,bottom_at_0,-128.0,128.0,-22.0,22.0,0.0,144.0,256,44,144,3,worldspawn_only,no
+urban,kp_urb_sign_moker_steel1,Xatrix Steeltown Moker Shipping 256u Signboard (steel1),wall,bottom_at_0,-128.0,128.0,-8.0,8.0,0.0,128.0,256,16,128,4,worldspawn_only,no
+urban,kp_urb_sign_redlion_sr2,Xatrix Illuminated Red Lion Ammunition Signboard (sr2),wall,bottom_at_0,-128.0,128.0,-6.0,6.0,0.0,128.0,256,12,128,4,worldspawn_only,no
+urban,kp_urb_sign_swank_pvh,Xatrix Club Swank Vertical Neon Blade Sign & Brackets (pv_h),wall,bottom_at_0,-20.0,20.0,-4.0,4.0,0.0,140.0,40,8,140,5,worldspawn_only,no
+urban,kp_urb_skylight_kpdm3,Xatrix Pitched Broken-Glass Rooftop Skylight Bay (kpdm3),ceiling,bottom_at_0,-64.0,64.0,-66.0,66.0,0.0,96.0,128,132,96,48,func_wall,no
+urban,kp_urb_skylight_roof,"Framed Warehouse Roof Skylight (Exact 4x2 pv_g8 Panes, DM Safe)",ceiling,straddles_0 (-16..14),-72.0,72.0,-72.0,72.0,-16.0,14.0,144,144,30,9,target_speaker,no
+urban,kp_urb_sliding_gate_dm2,Xatrix Working Vertical-Sliding Chain-Link Portcullis Gate & Frame (kpdm2),floor,bottom_at_0,-52.0,52.0,-8.0,8.0,0.0,192.0,104,16,192,22,func_door,no
+urban,kp_urb_speakeasy_door_rc4,Xatrix Radio City Speakeasy Barred-Peephole Swinging Door (rc4),wall,bottom_at_0,-8.0,8.0,-35.0,35.0,0.0,112.0,16,70,112,9,func_door_rotating,yes
+urban,kp_urb_steel_ladder_rival,Xatrix Climbable 220u Wall-Mounted Steel Rung Ladder (team_rival),wall,bottom_at_0,-21.0,21.0,-2.0,3.0,0.0,220.0,42,5,220,9,worldspawn_only,no
+urban,kp_urb_storefront_awning,Sloped Metal Storefront Awning & Tie-Rods (DM Safe),wall,straddles_0 (-6..24),-64.0,64.0,-48.0,-0.0,-6.0,24.0,128,48,30,4,worldspawn_only,no
+urban,kp_urb_tire_stack,Xatrix Stacked Alley Rubber Tires (sr4),floor,bottom_at_0,-32.0,32.2,-16.0,16.0,-0.0,32.0,64,32,32,16,worldspawn_only,no
+urban,kp_urb_tram_doors_rc4,Xatrix Radio City Sliding Barred Steel Tram Station Doors (rc4),wall,bottom_at_0,-34.0,34.0,-2.0,2.0,0.0,132.0,68,4,132,18,func_door,no
+urban,kp_urb_utility_pole,Wooden Urban Utility Pole + Twin Crossarms (DM Safe),floor,bottom_at_0,-48.0,48.0,-10.0,6.5,-0.0,256.0,96,16,256,7,worldspawn_only,no
+urban,kp_urb_window_bars_dm1,Xatrix Barred Alley Basement Window (kpdm1),wall,bottom_at_0,-8.0,8.0,-64.0,64.0,0.0,40.0,16,128,40,3,worldspawn_only,no
+vehicles,kp_veh_boxcar_walkin_ty1,Xatrix Trainyards Walk-In Open-Door Freight Boxcar (ty1),wall,bottom_at_0,-194.0,194.0,-64.0,64.0,-0.0,192.0,388,128,192,37,worldspawn_only,no
+vehicles,kp_veh_car_sr4_a,Xatrix Skid Row Double-Stacked Junkyard Scrap Cars #1 (sr4),floor,bottom_at_0,-144.0,144.0,-76.0,76.0,0.0,144.0,288,152,144,3,worldspawn_only,no
+vehicles,kp_veh_car_sr4_b,Xatrix Skid Row Crushed Junkyard Scrap Car (sr4),floor,bottom_at_0,-136.0,136.0,-68.0,68.0,0.0,96.0,272,136,96,2,worldspawn_only,no
+vehicles,kp_veh_car_sr4_c,Xatrix Skid Row Double-Stacked Junkyard Scrap Cars #2 (sr4),floor,bottom_at_0,-140.0,140.0,-68.0,68.0,0.0,144.0,280,136,144,3,worldspawn_only,no
+vehicles,kp_veh_cargo_truck_sy1,Xatrix 74-Brush Shipyard Cargo Truck (sy1),floor,bottom_at_0,-56.0,56.0,-147.0,147.0,-0.0,156.0,112,294,156,74,worldspawn_only,no
+vehicles,kp_veh_flatbed_trailer,Dock / Yard Flatbed Cargo Trailer (DM Safe),floor,bottom_at_0,-96.0,96.0,-46.0,46.0,0.0,64.0,192,92,64,7,worldspawn_only,no
+vehicles,kp_veh_forklift,Industrial Warehouse Forklift (DM Safe),floor,bottom_at_0,-48.0,56.0,-28.0,28.0,0.0,76.0,104,56,76,15,worldspawn_only,no
+vehicles,kp_veh_locomotive_ty2,Xatrix Trainyards 20-Brush Diesel Freight Locomotive (ty2),floor,bottom_at_0,-64.0,64.0,-236.0,236.0,0.0,192.0,128,472,192,20,func_wall,yes
+vehicles,kp_veh_monorail_rc4,Xatrix Radio City Suspended Elevated Monorail Car (rc4),floor,bottom_at_0,-256.0,256.0,-64.0,64.0,-0.0,256.0,512,128,256,11,func_wall,yes
+vehicles,kp_veh_parked_car_rc2,Xatrix Radio City Parked Classic Sedan (rc2),floor,bottom_at_0,-64.0,64.0,-128.0,128.0,0.0,48.0,128,256,48,7,worldspawn_only,no
+vehicles,kp_veh_rail_flatcar_ty3,Xatrix Trainyards Loaded Cargo Rail Flatcar (ty3),floor,bottom_at_0,-192.0,192.0,-64.0,64.0,0.0,112.0,384,128,112,7,worldspawn_only,no
+vehicles,kp_veh_semi_trailer_steel4,Xatrix 22-Brush Loaded Flatbed Semi-Trailer with Landing Gear (steel4),floor,bottom_at_0,-180.0,180.0,-64.0,64.0,0.0,124.0,360,128,124,22,worldspawn_only,no
+vehicles,kp_veh_subway_train_rc1,Xatrix Radio City 52-Brush Passenger Subway Train (rc1),floor,bottom_at_0,-64.0,64.0,-384.0,384.0,0.0,176.0,128,768,176,52,worldspawn_only,no
+vehicles,kp_veh_train_boxcar_ty4,Xatrix Trainyards Steel Freight Railcar (ty4),floor,bottom_at_0,-192.0,192.0,-80.0,80.0,0.0,184.0,384,160,184,8,worldspawn_only,no
+vehicles,kp_veh_truck_rc4,Xatrix Radio City 60-Brush Delivery Truck (rc4),floor,bottom_at_0,-144.0,145.0,-56.0,56.0,0.0,128.0,289,112,128,60,worldspawn_only,no
+vehicles,kp_veh_truck_syh,Xatrix Shipyard 60-Brush Flatbed Truck (sy_h),floor,bottom_at_0,-63.0,63.0,-142.0,142.0,0.0,116.0,126,284,116,60,worldspawn_only,no
+vehicles,kp_veh_tugboat_syh,Xatrix Shipyard Harbor Tugboat / Work Barge (sy_h),floor,bottom_at_0,-496.0,496.0,-160.0,160.0,0.0,340.0,992,320,340,58,worldspawn_only,no
+warehouse,kp_wh_acid_vat_pvb,Xatrix Blanco Chemical 16-Sided Acid Mixing Vat (pv_b),floor,bottom_at_0,-128.0,128.0,-128.0,128.0,0.0,96.0,256,256,96,19,worldspawn_only,no
+warehouse,kp_wh_barrel_cluster,Xatrix Multi-Tier Chemical Barrel Stack (pv_boss),floor,bottom_at_0,-64.0,64.0,-48.0,48.0,0.0,112.0,128,96,112,18,worldspawn_only,no
+warehouse,kp_wh_barrel_rack_4,Xatrix Stacked Metal Drum Rack (pv_b),floor,bottom_at_0,-64.0,64.0,-24.0,24.0,-0.0,96.0,128,48,96,4,worldspawn_only,no
+warehouse,kp_wh_barrel_rack_long,Xatrix Long Multi-Barrel Warehouse Rack (pv_b),floor,bottom_at_0,-32.0,32.0,-90.0,90.0,-0.0,96.0,64,180,96,7,worldspawn_only,no
+warehouse,kp_wh_bridge_truss_rc,Xatrix Riveted Steel Bridge/Roof Span Truss (rc2),ceiling,bottom_at_0,-128.0,128.0,-8.0,8.0,0.0,128.0,256,16,128,6,worldspawn_only,no
+warehouse,kp_wh_cardboard_stack,Stacked Warehouse Cardboard Boxes (DM Safe),floor,bottom_at_0,-42.0,42.0,-26.0,28.0,0.0,58.0,84,54,58,6,worldspawn_only,no
+warehouse,kp_wh_ceiling_coffer_steel3,Xatrix Coffered Industrial Warehouse Ceiling Skylight Bay (steel3),ceiling,top_at_0,-72.0,72.0,-72.0,72.0,-64.0,0.0,144,144,64,16,worldspawn_only,no
+warehouse,kp_wh_corner_truss,Xatrix Yellow Staircase & Mezzanine Landing (pv_1),ceiling,bottom_at_0,-122.0,122.0,-168.0,168.0,0.0,292.0,244,336,292,25,worldspawn_only,no
+warehouse,kp_wh_crane_hook_ty3,Xatrix Trainyards Suspended Forged Crane Hook & Pulley Block (ty3),ceiling,top_at_0,-18.0,18.0,-20.6,20.6,-214.0,-0.0,36,41,214,14,worldspawn_only,no
+warehouse,kp_wh_crate_pallet,Wooden Cargo Pallet with Edge-Fitted Crates (DM Safe),floor,bottom_at_0,-40.0,40.0,-40.0,40.0,0.0,82.0,80,80,82,8,worldspawn_only,no
+warehouse,kp_wh_deco_beam_towers,Xatrix Art Deco Steel Roof Beam Span (team_towers),ceiling,top_at_0,-20.0,20.0,-96.0,96.0,-40.0,0.0,40,192,40,3,worldspawn_only,no
+warehouse,kp_wh_flat_ceiling_girder,"Open-Web Steel Warehouse Ceiling Support Girder (256x20x44, DM Safe)",ceiling,top_at_0,-128.0,128.0,-10.0,10.0,-44.0,-0.0,256,20,44,6,worldspawn_only,no
+warehouse,kp_wh_gantry_crane_ty3,Xatrix Trainyards Overhead Container Gantry Crane & Grapple (ty3),ceiling,top_at_0,-160.0,160.0,-240.0,240.0,-344.0,0.0,320,480,344,29,func_wall,yes
+warehouse,kp_wh_gantry_deck_pvh,Xatrix Elevated Grated Warehouse Mezzanine Deck (pv_h),floor,bottom_at_0,-192.0,192.0,-123.0,123.0,-0.0,268.0,384,246,268,25,worldspawn_only,no
+warehouse,kp_wh_gantry_hoist,Overhead Industrial Gantry Crane & Chain Hoist (DM Safe),ceiling,top_at_0,-128.0,128.0,-22.0,22.0,-80.0,-0.0,256,44,80,7,worldspawn_only,no
+warehouse,kp_wh_open_stairs,"Open-Riser Industrial Steel Staircase (128x64x128, DM Safe)",structural,bottom_at_0,-64.0,64.0,-32.0,32.0,0.0,160.0,128,64,160,30,worldspawn_only,no
+warehouse,kp_wh_pipe_bundle_steel2,Xatrix Strapped Horizontal Steel Pipe Storage Stack (steel2),wall,bottom_at_0,-68.0,68.0,-36.0,36.0,-0.0,44.0,136,72,44,9,worldspawn_only,no
+warehouse,kp_wh_pitched_roof_truss,"Pitched Steel Warehouse Roof Support Truss (320x16x80, DM Safe)",ceiling,top_at_0,-162.3,162.3,-10.0,10.0,-104.0,-0.5,325,20,104,11,worldspawn_only,no
+warehouse,kp_wh_platform_lift_pvb,Xatrix Open-Top Industrial Cargo Platform Lift (pv_b),floor,bottom_at_0,-70.0,70.0,-65.0,65.0,0.0,51.0,140,130,51,17,func_lift,no
+warehouse,kp_wh_rolling_shutter,Industrial Rolling Steel Shutter Door + Dual Buttons (DM Safe),wall,bottom_at_0,-56.0,72.0,-12.0,12.0,0.0,136.0,128,24,136,6,func_button;func_door,no
+warehouse,kp_wh_roof_truss_bay,Xatrix Stepped Industrial Ceiling Truss Frame (pv_1),ceiling,top_at_0,-106.0,106.0,-122.0,122.0,-148.0,-0.0,212,244,148,23,worldspawn_only,no
+warehouse,kp_wh_roof_truss_long,Xatrix Long Industrial Catwalk Railing & Ladder (pv_b),ceiling,bottom_at_0,-176.0,176.0,-7.0,7.0,-0.0,152.0,352,14,152,21,worldspawn_only,no
+warehouse,kp_wh_roof_truss_mid,Xatrix Mid-Span Catwalk Railing & Ladder (pv_b),ceiling,bottom_at_0,-7.0,7.0,-96.0,96.0,0.0,144.0,14,192,144,20,worldspawn_only,no
+warehouse,kp_wh_shelf_barrels,Xatrix Barrel-Stocked Warehouse Rack (pv_boss),wall,bottom_at_0,-22.0,22.0,-58.0,58.0,-0.0,160.0,44,116,160,15,worldspawn_only,no
+warehouse,kp_wh_shelf_double,Xatrix Double-Bay Warehouse Shelving Rack (pv_b),wall,bottom_at_0,-126.0,126.0,-18.0,18.0,0.0,144.0,252,36,144,25,worldspawn_only,no
+warehouse,kp_wh_shelf_pv1,Xatrix Poisonville 4-Tier Warehouse Shelf (pv_1),wall,bottom_at_0,-66.0,66.0,-18.0,18.0,0.0,128.0,132,36,128,25,worldspawn_only,no
+warehouse,kp_wh_shelf_pvh,Xatrix Loaded Poisonville Storage Shelf (pv_h),wall,bottom_at_0,-20.0,20.0,-62.0,62.0,-0.0,160.0,40,124,160,22,worldspawn_only,no
+warehouse,kp_wh_shelf_steel,Xatrix Steeltown Industrial Shelf Rack (steel2),wall,bottom_at_0,-20.0,20.0,-60.0,60.0,0.0,112.0,40,120,112,24,worldspawn_only,no
+warehouse,kp_wh_shelf_ty2,Xatrix Trainyards Tall Warehouse Shelf (ty2),wall,bottom_at_0,-20.0,20.0,-62.0,62.0,0.0,160.0,40,124,160,15,worldspawn_only,no
+warehouse,kp_wh_shipping_container,Walk-In Corrugated Steel Shipping Container (DM Safe),floor,bottom_at_0,-128.0,128.0,-58.0,58.0,0.0,112.0,256,116,112,8,worldspawn_only,no
+warehouse,kp_wh_steel_arch_lamp_sr1,Xatrix Steel Warehouse Rib Arch w/ Hanging Lamp (sr1),ceiling,bottom_at_0,-96.0,96.0,-18.0,18.0,0.0,192.0,192,36,192,11,worldspawn_only,no
+warehouse,kp_wh_steel_arch_sr4,Xatrix Massive Skid Row Warehouse Steel Arch (sr4),floor,bottom_at_0,-34.0,34.0,-114.0,114.0,0.0,240.0,68,228,240,10,worldspawn_only,no
+warehouse,kp_wh_steel_portal_frame,"Heavy Steel Warehouse Column & Roof Portal Frame (320x20x192, DM Safe)",floor,bottom_at_0,-164.0,164.0,-14.0,14.0,0.0,192.0,328,28,192,8,worldspawn_only,no
+warehouse,kp_wh_timber_truss_sy1,Xatrix Shipyard Pitched Timber Warehouse Roof Truss (sy1),ceiling,top_at_0,-189.1,189.1,-8.0,8.0,-160.0,0.0,378,16,160,8,worldspawn_only,no
+warehouse,kp_wh_tower_truss_sr4,Xatrix Tall Braced Industrial Steel Tower Truss (sr4),ceiling,bottom_at_0,-34.0,34.0,-114.0,114.0,0.0,364.0,68,228,364,16,worldspawn_only,no
+warehouse,kp_wh_wood_barrels_syh,Xatrix Shipyard Stacked Wooden Stave Cargo Barrels (sy_h),floor,bottom_at_0,-32.0,32.0,-32.0,32.0,0.0,96.0,64,64,96,12,worldspawn_only,no
