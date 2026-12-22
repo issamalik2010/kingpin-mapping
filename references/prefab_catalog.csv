@@ -130,7 +130,7 @@ lighting,kp_lgt_gooseneck_dm4,Xatrix Industrial Wall-Arm Gooseneck Factory Lamp 
 lighting,kp_lgt_office_pendant_kpcut4,Xatrix Cutscene Octagonal Metal Pendant Lamp (kpcut4),ceiling,top_at_0,-13.0,13.0,-13.0,13.0,-53.0,0.0,26,26,53,12,func_wall,no
 lighting,kp_lgt_recessed_ty2,Xatrix Recessed Trainyard Ceiling Light Box (ty2),ceiling,top_at_0,-10.0,10.0,-10.0,10.0,-14.0,-0.0,20,20,14,21,worldspawn_only,no
 lighting,kp_lgt_shop_fluorescent_dm2,Xatrix Chain-Hung Warehouse Fluorescent Shop Light (kpdm2),ceiling,top_at_0,-64.0,64.0,-16.0,16.0,-52.0,-0.0,128,32,52,5,worldspawn_only,no
-lighting,kp_lgt_streetlamp_post,Noir Urban Streetlamp Post + Amber Flare + Junior (DM Safe),floor,bottom_at_0,-12.0,56.0,-12.0,12.0,0.0,196.0,68,24,196,6,junior;light;lightflare,no
+lighting,kp_lgt_streetlamp_post,Noir Urban Streetlamp Post + Amber Flare + Junior (DM Safe),floor,bottom_at_0,-12.0,56.0,-12.0,12.0,0.0,196.0,68,24,196,6,func_group;junior;light;lightflare,no
 lighting,kp_lgt_track_post_rc4,Xatrix Radio City Illuminated Track Light Post (rc4),floor,bottom_at_0,-12.0,12.0,-12.0,12.0,0.0,152.0,24,24,152,9,worldspawn_only,no
 urban,kp_urb_barbed_fence,Chain-Link Security Fence + Angled Barbed-Wire Top (DM Safe),floor,bottom_at_0,-64.0,64.0,-10.0,3.0,0.0,156.0,128,13,156,7,worldspawn_only,no
 urban,kp_urb_barred_door_pvb,Xatrix Working Heavy Iron-Barred Security Door (pv_b),wall,bottom_at_0,-8.0,8.0,-35.0,35.0,0.0,112.0,16,70,112,14,func_door_rotating,yes

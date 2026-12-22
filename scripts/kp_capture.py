@@ -131,6 +131,7 @@ def run_capture(args: argparse.Namespace) -> int:
         "set cheats 1",
         "set crosshair 0",
         "set cl_gun 0",
+        "set scr_hud 0",
         "set cl_hud 0",
         'alias w5 "wait;wait;wait;wait;wait"',
         'alias w8 "wait;wait;wait;wait;wait;wait;wait;wait"',

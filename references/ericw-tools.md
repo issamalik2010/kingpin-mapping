@@ -106,12 +106,15 @@ Point your compiler profile at your `ericw-tools` 2.0 folder (e.g. `<ericw-tools
 
 ### Light Entity & Bmodel Keys
 - **Point `light` keys:** `light`, `wait`, `delay` (`0` linear, `1` `1/x`, `2` `1/x^2`, `3` constant, `4` local minlight, `5` softer `1/x^2`), `_falloff`, `_color`, `targetname`, `style`, `_anglescale`, `_dirt`, `_deviance` + `_samples` (area-light soft shadows).
+  - *High-ceiling linear reach:* Default linear lights (`delay 0`, `wait 1.0`) mounted high (`Z >= 200–260`) often die out before reaching `Z = 0`, leaving dark floors under bright ceilings. Set **`"wait" "0.65–0.80"`** on high indoor lights (or pair with aimed downward spotlights) and always place companion point lights `12–16u` **below** solid reflector hoods so fixtures project downward instead of blasting the ceiling and casting dark shadows straight down.
 - **Spotlights:** Set `target` (pointing to an `info_null`) or `mangle`, plus cone `angle` and `_softangle`.
 - **Entity-defined suns/skylights:** Place a `light` with `"_sun" "1"`, `"_sunlight2" "1"`, or `"_sunlight3" "1"`, optionally filtered by `"_suntexture" "<texname>"` so multiple rooms/sky textures can use different skylight colors in one map.
 - **Surface-light templates & projections:** `_surface`, `_surface_offset`, `_surface_spotlight`, `_surflight_group`; projected textures via `_project_texture`, `_project_mangle`, `_project_fov`.
 - **Brush-entity / `func_group` keys:**
   - Phong smoothing: `"_phong" "1"`, `"_phong_angle" "<deg>"`, `"_phong_angle_concave" "<deg>"`, `"_phong_group" "<id>"`.
   - Shadow control: `"_shadow" "1"` (cast shadow from `func_detail`/`func_wall`/`func_door`), `"_shadow" "-1"` (disable), `"_shadowself"`, `"_shadowworldonly"`.
+  - Selective self-lit fixtures (`_minlight_exclude`): When applying `_minlight` to a `func_detail*` / `func_group` fluorescent bar or bulb brush, texture the 5 non-emitting metal housing sides dark opaque steel and set **`"_minlight_exclude" "<metal_tex>"`** so *only* the downward bulb lens glows (preventing lit metal side stripes), and fit the bulb lens UV to its brush bounds.
+  - Vanilla `LUMP_LIGHTING` (`2,097,152` B) luxel hygiene: Never use `fit_all` to squeeze high-res (`256×256`–`512×512`) repeating patterns (wrapping paper, brick, trim, snow) onto dozens of small boxes — ultra-small UV scales (`0.06–0.12`) multiply lightmap luxel density and can silently blow past vanilla Kingpin's `2 MiB` `LUMP_LIGHTING` limit. Reserve `fit_all` for single-panel art (crates, signs, posters, lenses) and use natural tile scales (`0.20–0.50`) on repeating textures.
   - Misc: `"_dirt" "-1"`, `"_minlight"`, `"_minlight_exclude"`, `"_autominlight"`, `"_light_twosided" "1"`, `"_light_alpha" "1"`, `"_bounce" "-1"`, `"_lightcolorscale"`, lighting channels (`_light_channel_mask`, `_shadow_channel_mask`, `_object_channel_mask`).
 
 ---
