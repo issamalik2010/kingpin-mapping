@@ -685,12 +685,16 @@ def cmd_check_map(args: argparse.Namespace) -> int:
     min_pt = [math.inf, math.inf, math.inf]
     max_pt = [-math.inf, -math.inf, -math.inf]
 
-    # Spatial geometry tracking for movement, safebag grounding, clip overhang, and alpha-grate checks
+    # Spatial geometry tracking for movement, safebag grounding, clip overhang, water-jump, and alpha-grate checks
     solid_world_boxes: List[Tuple[float, float, float, float, float, float]] = []
     sky_world_boxes: List[Tuple[float, float, float, float, float, float]] = []
+    water_world_boxes: List[Tuple[float, float, float, float, float, float]] = []
+    pure_playerclip_boxes: List[Tuple[float, float, float, float, float, float]] = []
     alpha_grate_boxes: List[Tuple[float, float, float, float, float, float, str]] = []
     wall_bevel_clips: List[Tuple[float, float, float, float, float, float]] = []
     push_boxes: List[Tuple[Dict[str, str], Tuple[float, float, float, float, float, float]]] = []
+    structural_phong_groups = 0
+    ent_structural_brushes = 0
 
     brush_contents_or = 0
     brush_is_structural_world = False
@@ -719,6 +723,7 @@ def cmd_check_map(args: argparse.Namespace) -> int:
                 if s == "{":
                     current_ent = {}
                     ent_brush_count = 0
+                    ent_structural_brushes = 0
                 continue
 
             if not in_brush:
@@ -741,6 +746,12 @@ def cmd_check_map(args: argparse.Namespace) -> int:
                 if s == "}":
                     if ent_brush_count > 0:
                         current_ent["__brush_count"] = str(ent_brush_count)
+                    if (
+                        current_ent.get("classname") == "func_group"
+                        and _parse_float(current_ent.get("_phong"), 0.0)
+                        and ent_structural_brushes >= 12
+                    ):
+                        structural_phong_groups += 1
                     entities.append(current_ent)
                     current_ent = None
                     continue
@@ -767,6 +778,13 @@ def cmd_check_map(args: argparse.Namespace) -> int:
                         CONTENTS_MIST | 0x20 | CONTENTS_PLAYERCLIP | CONTENTS_MONSTERCLIP
                         | CONTENTS_AREAPORTAL | CONTENTS_ORIGIN | CONTENTS_LADDER
                     )
+                    if (brush_contents_or & 0x20) and not (brush_contents_or & CONTENTS_MIST):
+                        water_world_boxes.append(bbox)
+                    if (
+                        (brush_contents_or & CONTENTS_PLAYERCLIP)
+                        and not (brush_contents_or & (CONTENTS_SOLID | CONTENTS_LADDER))
+                    ):
+                        pure_playerclip_boxes.append(bbox)
                     if brush_is_structural_world:
                         if brush_has_sky:
                             sky_world_boxes.append(bbox)
@@ -781,6 +799,8 @@ def cmd_check_map(args: argparse.Namespace) -> int:
                         ):
                             wall_bevel_clips.append(bbox)
                     elif ent_cls in ("func_group", "func_detail", "func_detail_wall", "func_detail_fence"):
+                        if ent_cls == "func_group" and not (brush_contents_or & (CONTENTS_DETAIL | CONTENTS_TRANSLUCENT | non_solid_mask)):
+                            ent_structural_brushes += 1
                         if not brush_has_sky and (brush_contents_or & non_solid_mask) == 0:
                             solid_world_boxes.append(bbox)
                     elif ent_cls == "trigger_push" and current_ent is not None:
@@ -1041,6 +1061,35 @@ def cmd_check_map(args: argparse.Namespace) -> int:
         diag.warn(
             f"{solid_combat_spots} ai_combat_spot entity/entities overlap solid world brushes "
             "(SDK prints 'Warning: ai_combat_spot in solid' and ignores them)."
+        )
+
+    # 6. Waterline PLAYERCLIP water-jump blocker check (Kingpin pmove.c viewheight=36 -> max trigger lip Z_water+13)
+    waterjump_clip_blockers = 0
+    swimmable_waters = [wb for wb in water_world_boxes if (wb[5] - wb[2]) >= 36.0]
+    if swimmable_waters and pure_playerclip_boxes:
+        for cb in pure_playerclip_boxes:
+            cx0, cy0, cz0, cx1, cy1, cz1 = cb
+            for wb in swimmable_waters:
+                # Overlaps water surface in XY, crosses near waterline, protrudes past Z_water+13.5u (but not sky-wall clip)
+                if (
+                    cx1 > wb[0] - 2.0 and cx0 < wb[3] + 2.0
+                    and cy1 > wb[1] - 2.0 and cy0 < wb[4] + 2.0
+                    and cz0 < wb[5] + 4.0
+                    and (wb[5] + 13.5) < cz1 < (wb[5] + 96.0)
+                ):
+                    waterjump_clip_blockers += 1
+                    break
+    if waterjump_clip_blockers > 0:
+        diag.warn(
+            f"{waterjump_clip_blockers} PLAYERCLIP brush(es) cross a swimmable water surface and rise past Z_water + 13u "
+            "(Kingpin PMF_TIME_WATERJUMP requires a CONTENTS_SOLID lip <= Z_water + 13u with clear air above; tall "
+            "waterline PLAYERCLIP aborts the pop-out — keep waterline lips solid <= +12u and place clip ramps behind them)."
+        )
+
+    if structural_phong_groups > 0:
+        diag.info(
+            f"{structural_phong_groups} large func_group entity/entities (>=12 brushes) use _phong without CONTENTS_DETAIL "
+            "(func_group merges into worldspawn as structural and can slow vis; prefer func_detail or CONTENTS_DETAIL)."
         )
 
     if min_pt[0] < math.inf:

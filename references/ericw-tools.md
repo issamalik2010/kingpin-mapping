@@ -35,8 +35,8 @@ Point your compiler profile at your `ericw-tools` 2.0 folder (e.g. `<ericw-tools
   - `-noclipfaces` / `-nodetail`: Compiler switches for geometry tuning and fast silhouette testing.
 - **Detail & Structural Brush Entities (ericw-tools 2.0):**
   - `worldspawn`: Structural hull brushes. Must enclose all point entities and interior space. **Never** put `SURF_TIN` (`0x02000000`) on structural `worldspawn` brushes (`ericw` alpha 8+ treats `0x02000000` as Q2 `SURF_ALPHATEST`, stripping its sealing ability).
-  - `func_group`: Merges brushes back into `worldspawn` at compile time while organizing editor groups and applying compiler-only keys (`_chop_order`, `_phong`, `_minlight`, `_shadow`).
-  - `func_detail`: Solid, does **not** seal the hull or block vis, **does** split touching world faces.
+  - `func_group`: Merges brushes back into `worldspawn` at compile time while organizing editor groups and applying compiler-only keys (`_chop_order`, `_phong`, `_minlight`, `_shadow`). **VIS warning:** plain `func_group` brushes remain **structural** unless you also set `CONTENTS_DETAIL` on their faces — for curved `_phong` cylinders, toruses, and trim, use `func_detail` (or `CONTENTS_DETAIL`) so high-poly curves do not shred VIS portals.
+  - `func_detail`: Solid, does **not** seal the hull or block vis, **does** split touching world faces; supports the same `_phong`, `_minlight`, and `_shadow` keys as `func_group`.
   - `func_detail_wall`: Solid, does **not** seal or split touching world faces, **does** clip hidden world faces behind it.
   - `func_detail_fence`: Solid, blocks gunfire/traces, does **not** seal, split, or clip world faces (ideal for grates/fences).
   - `func_detail_illusionary`: Non-solid, does **not** seal or split world faces, and intersecting brushes inside the group do not clip each other. Often paired with `"_mirrorinside" "1"` and `"_noclipfaces" "1"` for crossed X-plane foliage/crops.
@@ -58,6 +58,7 @@ Point your compiler profile at your `ericw-tools` 2.0 folder (e.g. `<ericw-tools
     "color": [128, 96, 64]
   }
   ```
+- **Procedural / Blender `.map` export note (inward plane winding):** Every Quake 2 / Kingpin `.map` brush face `(p1) (p2) (p3)` must wind so `(p2 - p1) × (p3 - p1)` points **inward** (opposite the outward surface normal); reversed triples cause `qbsp` to silently discard the brush and leak. For bidirectional Blender `3.6`–`4.3+` / `.obj` / `.map` / `.bsp` conversion (including recursive concave BSP splitting, Valve-220 + Standard Q2 UVs, `pak*.pak` + `.wal` resolution, and `_minlight` round-tripping), see companion toolkit `the-boiler-room/mapmodeltools`.
 - **Known ericw-tools 2.0 Caveat:**
   - `_lmscale` on brush entities is broken in ericw-tools 2.0 alphas, and BSPX `DECOUPLED_LM` (`-world_units_per_luxel`) is not supported by stock Kingpin or unmodified `IBSP` renderers. To sharpen shadows locally without BSPX, shrink texture scale on that face in the editor (while staying `<= 867` lightmap samples).
 
@@ -112,7 +113,7 @@ Point your compiler profile at your `ericw-tools` 2.0 folder (e.g. `<ericw-tools
 - **Surface-light templates & projections:** `_surface`, `_surface_offset`, `_surface_spotlight`, `_surflight_group`; projected textures via `_project_texture`, `_project_mangle`, `_project_fov`.
 - **Brush-entity / `func_group` keys:**
   - Phong smoothing: `"_phong" "1"`, `"_phong_angle" "<deg>"`, `"_phong_angle_concave" "<deg>"`, `"_phong_group" "<id>"`.
-  - Shadow control: `"_shadow" "1"` (cast shadow from `func_detail`/`func_wall`/`func_door`), `"_shadow" "-1"` (disable), `"_shadowself"`, `"_shadowworldonly"`.
+  - Shadow control: `"_shadow" "1"` (cast shadow from `func_detail`/`func_wall`/`func_door`), `"_shadow" "-1"` (disable), `"_shadowself"`, `"_shadowworldonly"`. For wall sconces, lanterns, and lamp housings, setting **`CONTENTS_WINDOW` (`0x2`)** on all brushes of the fixture keeps solid collision while letting light pass cleanly through the housing without razor-sharp shadow lines behind it.
   - Selective self-lit fixtures (`_minlight_exclude`): When applying `_minlight` to a `func_detail*` / `func_group` fluorescent bar or bulb brush, texture the 5 non-emitting metal housing sides dark opaque steel and set **`"_minlight_exclude" "<metal_tex>"`** so *only* the downward bulb lens glows (preventing lit metal side stripes), and fit the bulb lens UV to its brush bounds.
   - Vanilla `LUMP_LIGHTING` (`2,097,152` B) luxel hygiene: Never use `fit_all` to squeeze high-res (`256×256`–`512×512`) repeating patterns (wrapping paper, brick, trim, snow) onto dozens of small boxes — ultra-small UV scales (`0.06–0.12`) multiply lightmap luxel density and can silently blow past vanilla Kingpin's `2 MiB` `LUMP_LIGHTING` limit. Reserve `fit_all` for single-panel art (crates, signs, posters, lenses) and use natural tile scales (`0.20–0.50`) on repeating textures.
   - Misc: `"_dirt" "-1"`, `"_minlight"`, `"_minlight_exclude"`, `"_autominlight"`, `"_light_twosided" "1"`, `"_light_alpha" "1"`, `"_bounce" "-1"`, `"_lightcolorscale"`, lighting channels (`_light_channel_mask`, `_shadow_channel_mask`, `_object_channel_mask`).

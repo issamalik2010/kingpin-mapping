@@ -50,7 +50,7 @@ Stored in the **first** trailing field (`contents flags value`). All faces of a 
 | Bit / Hex | Dec | Editor Name | Notes & Gotchas |
 | :--- | ---: | :--- | :--- |
 | `0x00000001` | 1 | `solid` | Default structural brush (`0` defaults to `solid` in `worldspawn`) |
-| `0x00000002` | 2 | `window` | Translucent, does **not** seal an area, 1-sided, occludes entities |
+| `0x00000002` | 2 | `window` | Translucent, does **not** seal an area, 1-sided, occludes entities. **Light-fixture trick:** applying `CONTENTS_WINDOW` to all brushes of a wall sconce or lamp housing keeps solid player/weapon collision while letting `light` pass cleanly through the housing, eliminating sharp shadow cutoffs behind fixtures |
 | `0x00000004` | 4 | `aux` | Auxiliary brush content |
 | `0x00000008` | 8 | `lava` | Hurts entities inside |
 | `0x00000010` | 16 | `slime` | Mildly damages entities inside |
@@ -148,7 +148,7 @@ KPX supports client-side material sidecars placed directly next to world texture
   - On `SURF_WARP` water textures: adding `normal texture` activates dual-layer Toksvig-filtered ripples with Schlick Fresnel reflections and GGX highlights, tuned via `ripple tiling` (`u1, u2`, e.g. `1.2, 2.1`) and `ripple scroll` (`u1, v1[, u2, v2]`, e.g. `0.025, 0.012, -0.016, 0.022`).
 - **Practical authoring traps & release packing:**
   - **Override `env = engine` on custom themes & rippled water:** Leaving `env` at default `engine` reflects Kingpin's stock warm-brown interior sphere map (`textures/reflmap.tga`), which tints cool/sci-fi/night walls and water warm brown. Always set **`env = env/<sky>winrefl.tga`** to match the map's skybox palette.
-  - **Avoid pinpoint plastic hotspots on walls:** Keep matte/satin wall `roughness` around `0.48–0.58` and `relief specular` moderate (`0.45–0.75`), and avoid placing bright point `light` entities tight against normal-mapped wall faces.
+  - **Avoid pinpoint plastic hotspots on walls & milky glare on see-through glass:** Keep matte/satin wall `roughness` around `0.48–0.58` and `relief specular` moderate (`0.45–0.75`), and avoid placing bright point `light` entities tight against normal-mapped wall faces. On translucent see-through glass near bright lights (e.g. transit tubes or display windows), keep the base texture dark and desaturated with low `env strength` (`0.12–0.18`) so reflections never turn opaque and obscure moving details behind the glass.
   - **Explicit ZIP packing:** Standard BSP scanners only discover textures referenced in the `.bsp`. Always explicitly pack `textures/<dir>/*.tga.props`, `textures/<dir>/*_n.png`, and `env/<sky>winrefl.tga` into release ZIPs (while excluding compiler-only `.wal_json` files).
 
 ---

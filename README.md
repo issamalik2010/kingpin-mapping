@@ -19,6 +19,7 @@ An Agent Skill, standalone CLI toolkit, and Valve-220 prefab library for authori
   - [`kp_assets.py`](scripts/kp_assets.py) — Search stock/custom textures and sounds, and audit compiled BSP dependencies.
   - [`kp_release_prep.py`](scripts/kp_release_prep.py) — Build compliant `192x128` 8-bit voting `.pcx` thumbnails, `.wal_json` bounce sidecars, and `txt/<map>.txt` readmes.
   - [`kp_capture.py`](scripts/kp_capture.py) — Config-safe automated live screenshot QA runner for KPX/Kingpin (backs up and restores user configs automatically).
+- **Companion Blender & standalone converter:** [`the-boiler-room/mapmodeltools`](https://github.com/the-boiler-room/mapmodeltools) — Bidirectional Blender `3.6`–`4.3+` add-on and standalone Windows GUI/CLI toolkit (`.obj`, `.blend`, `.map`, `.bsp` in Valve-220 and Standard Q2 formats).
 
 ## Installing the skill
 
