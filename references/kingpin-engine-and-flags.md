@@ -138,6 +138,19 @@ Stored in the **first** trailing field (`contents flags value`). All faces of a 
 - **Skybox 7-file set (`main/env/`):**
   `<name>rt.tga`, `<name>bk.tga`, `<name>lf.tga`, `<name>ft.tga`, `<name>up.tga`, `<name>dn.tga`, **plus `<name>winrefl.tga`** (required for `wndw33`/`wndw66` reflections). Note: if paletted textures are forced on old GPUs, Kingpin checks `.pcx` sky faces with no TGA fallback.
 
+### KPX Optional World `.tga.props`, Native Normal Maps & Rippled Water
+KPX supports client-side material sidecars placed directly next to world textures (`main/textures/<dir>/<name>.tga.props`) over standard vanilla `IBSP v38` maps — no `.overlay.glb` required, 100% optional, and safely ignored by stock Kingpin 1.21 and MH Community Patch (toggled live in KPX via `r_world_normals`):
+
+- **Supported world keys:**
+  - `normal texture = textures/<dir>/<name>_n.png` (PNG, JPEG, or TGA — **strictly OpenGL `+Y` up** tangent-space normal map: `R`=right, `G`=up, `B`=out; DirectX `-Y` maps and greyscale height maps are rejected by KPX / `kpvalidate` and drawn flat).
+  - `normal scale` (`0..10`, default `1`), `relief direct` (`0..4`, default `0.6` — static lightmap directional relief share), `relief specular` (scalar or RGB `0..10000` — GGX highlights from BSP static lights).
+  - `specular` (`0`/`1`), `roughness` (`0..1`), `env` (`none` | `engine` | `PATH`), `env strength` (`0..1`), `reflection strength` (`0..4`), `flow speed` (`0..4096`), `lighting rgb`, `alpha`.
+  - On `SURF_WARP` water textures: adding `normal texture` activates dual-layer Toksvig-filtered ripples with Schlick Fresnel reflections and GGX highlights, tuned via `ripple tiling` (`u1, u2`, e.g. `1.2, 2.1`) and `ripple scroll` (`u1, v1[, u2, v2]`, e.g. `0.025, 0.012, -0.016, 0.022`).
+- **Practical authoring traps & release packing:**
+  - **Override `env = engine` on custom themes & rippled water:** Leaving `env` at default `engine` reflects Kingpin's stock warm-brown interior sphere map (`textures/reflmap.tga`), which tints cool/sci-fi/night walls and water warm brown. Always set **`env = env/<sky>winrefl.tga`** to match the map's skybox palette.
+  - **Avoid pinpoint plastic hotspots on walls:** Keep matte/satin wall `roughness` around `0.48–0.58` and `relief specular` moderate (`0.45–0.75`), and avoid placing bright point `light` entities tight against normal-mapped wall faces.
+  - **Explicit ZIP packing:** Standard BSP scanners only discover textures referenced in the `.bsp`. Always explicitly pack `textures/<dir>/*.tga.props`, `textures/<dir>/*_n.png`, and `env/<sky>winrefl.tga` into release ZIPs (while excluding compiler-only `.wal_json` files).
+
 ---
 
 ## 6. Audited `hypov8` / Legacy Mapping Errata
