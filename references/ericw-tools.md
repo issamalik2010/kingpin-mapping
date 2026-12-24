@@ -34,7 +34,7 @@ Point your compiler profile at your `ericw-tools` 2.0 folder (e.g. `<ericw-tools
   - `-midsplitsurffraction <f>`: Useful in huge or open maps (`0.15`–`0.5` recommended by ericw docs) to improve tree balance.
   - `-noclipfaces` / `-nodetail`: Compiler switches for geometry tuning and fast silhouette testing.
 - **Detail & Structural Brush Entities (ericw-tools 2.0):**
-  - `worldspawn`: Structural hull brushes. Must enclose all point entities and interior space. **Never** put `SURF_TIN` (`0x02000000`) on structural `worldspawn` brushes (`ericw` alpha 8+ treats `0x02000000` as Q2 `SURF_ALPHATEST`, stripping its sealing ability).
+  - `worldspawn`: Structural hull brushes. Must enclose all point entities (including hidden `func_timer`/`trigger_relay` controllers — never leave logic entities in the void outside sub-floor pits) and interior space. **Never** put `SURF_TIN` (`0x02000000`) on structural `worldspawn` brushes (`ericw` alpha 8+ treats `0x02000000` as Q2 `SURF_ALPHATEST`, stripping its sealing ability). Never combine liquid content flags on one brush (e.g., `CONTENTS_SLIME | CONTENTS_WATER` fails `qbsp` with `ParseTextureDef: Mixed visible contents`), and keep total map bounding span `<= 4096` units for vanilla `IBSP` (including dark off-axis backdrop enclosures).
   - `func_group`: Merges brushes back into `worldspawn` at compile time while organizing editor groups and applying compiler-only keys (`_chop_order`, `_phong`, `_minlight`, `_shadow`). **VIS warning:** plain `func_group` brushes remain **structural** unless you also set `CONTENTS_DETAIL` on their faces — for curved `_phong` cylinders, toruses, and trim, use `func_detail` (or `CONTENTS_DETAIL`) so high-poly curves do not shred VIS portals.
   - `func_detail`: Solid, does **not** seal the hull or block vis, **does** split touching world faces; supports the same `_phong`, `_minlight`, and `_shadow` keys as `func_group`.
   - `func_detail_wall`: Solid, does **not** seal or split touching world faces, **does** clip hidden world faces behind it.
@@ -58,7 +58,7 @@ Point your compiler profile at your `ericw-tools` 2.0 folder (e.g. `<ericw-tools
     "color": [128, 96, 64]
   }
   ```
-- **Procedural / Blender `.map` export note (inward plane winding):** Every Quake 2 / Kingpin `.map` brush face `(p1) (p2) (p3)` must wind so `(p2 - p1) × (p3 - p1)` points **inward** (opposite the outward surface normal); reversed triples cause `qbsp` to silently discard the brush and leak. For bidirectional Blender `3.6`–`4.3+` / `.obj` / `.map` / `.bsp` conversion (including recursive concave BSP splitting, Valve-220 + Standard Q2 UVs, `pak*.pak` + `.wal` resolution, and `_minlight` round-tripping), see companion toolkit `the-boiler-room/mapmodeltools`.
+- **Native Blender Authoring & `.map` Export (`MapModelTools v0.2.0`):** Every Quake 2 / Kingpin `.map` brush face `(p1) (p2) (p3)` must wind so `(p2 - p1) × (p3 - p1)` points **inward** (opposite the outward surface normal); reversed triples cause `qbsp` to silently discard the brush and leak. For full native Kingpin/Q2 level authoring inside Blender `3.6`–`4.3+` (TrenchBroom-parity entity/brush/face flag & UV inspectors, `worldspawn` & `ericw-tools 2.0` compiler keys, parent-child multi-brush entities including `CONTENTS_ORIGIN`, `CONVEX` and recursive concave BSP decomposition, Valve-220 + Standard Q2 UVs, `pak*.pak` + `.wal` resolution, `.pts`/`.lin` leak loading, pre-flight validation, and 1-click Compile & Play) as well as standalone `.obj`/`.blend`/`.map`/`.bsp` conversion, see `the-boiler-room/mapmodeltools`.
 - **Known ericw-tools 2.0 Caveat:**
   - `_lmscale` on brush entities is broken in ericw-tools 2.0 alphas, and BSPX `DECOUPLED_LM` (`-world_units_per_luxel`) is not supported by stock Kingpin or unmodified `IBSP` renderers. To sharpen shadows locally without BSPX, shrink texture scale on that face in the editor (while staying `<= 867` lightmap samples).
 
@@ -123,8 +123,9 @@ Point your compiler profile at your `ericw-tools` 2.0 folder (e.g. `<ericw-tools
 ## 5. `bsputil` Quick Commands
 
 - Verify internal BSP consistency: `bsputil --check map.bsp`
-- Extract/replace entity text without recompiling geometry:
+- Extract/replace entity text without recompiling geometry (only when the brush-entity list `*1..*N` is identical!):
   - `bsputil --extract-entities map.bsp` -> creates `map.ent`
   - `bsputil --replace-entities map.ent map.bsp`
+  - **Variant crash warning:** Never run `--replace-entities` across game-mode variants (e.g., DM vs. Bagman/TDM) if one variant adds or removes any brush entity (extra spawn pits, mode-specific doors, triggers, or walls); compile each variant independently with `qbsp`/`vis`/`light` or Kingpin crashes with `CM_InlineModel: bad number: *N`.
 - Decompile BSP back to `.map`: `bsputil --decompile map.bsp` (adds `.decompile.map`; also `--decompile-geomonly`, `--decompile-ignore-brushes`, `--decompile-hull N`).
 - Container convert between vanilla Q2 and Qbism: `bsputil --convert q2bsp|qbism map.bsp`.

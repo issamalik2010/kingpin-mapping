@@ -45,7 +45,7 @@ Combine flags by bitwise OR (sum of hex bits) in the second trailing field of ea
 
 ## 2. Content Flags (`CONTENTS_*`)
 
-Stored in the **first** trailing field (`contents flags value`). All faces of a brush should share the same `contents` value.
+Stored in the **first** trailing field (`contents flags value`). All faces of a brush should share the same `contents` value. Never combine liquid content flags (`lava`, `slime`, `water`) on the same brush — `qbsp` rejects mixed liquids with `ParseTextureDef: Mixed visible contents`.
 
 | Bit / Hex | Dec | Editor Name | Notes & Gotchas |
 | :--- | ---: | :--- | :--- |
@@ -119,7 +119,7 @@ Stored in the **first** trailing field (`contents flags value`). All faces of a 
   Exceeding `867` triggers **`Error: Bad s_blocklights size`** at load time. Split huge faces or increase texture scale (`qbsp -subdivide 240` also breaks world faces above 240 texels).
 - **Entity key/value token limit:** Each quoted key or quoted value in entity text must be **`<= 127` bytes** (`COM_Parse` buffer).
 - **Center-screen message line cap (`SCR_DrawCenterString`):** Kingpin does **not** word-wrap center-screen text (`centerprintf` / trigger `"message"`). Each line is hard-clipped at **40 characters** in stock Kingpin 1.21 (**64 characters** in KPX) and all remaining characters up to `\n` are silently dropped! Always insert explicit `\n` line breaks every **`<= 38` characters** whenever center-screen text is used.
-- **View clipping planes:** Stock OpenGL renderer clips at **near = `4` units** and **far = `4,096` units** along the view axis (`softMapBounds` in TrenchBroom: `±4096`).
+- **View clipping planes & map span:** Stock OpenGL renderer clips at **near = `4` units** and **far = `4,096` units** along the view axis (`softMapBounds` in TrenchBroom: `±4096`). Keep the entire map's bounding span (including dark off-axis backdrop corridors or scenery enclosures) within `4096` units for vanilla `IBSP`, or compile `-qbism` for KPX.
 - **Sky clipping polygon limit:** Keep sky face vertex count `<= 62` after clipping (`> 64` can overflow the temporary sky vertex buffer).
 - **Lightflare & dynamic model light limits:** Max **`127` flares** (`lightflare` / `FLARE`) and max **`512` directional model lights** (`junior` + `DYNAMIC` `light`).
 - **MD2 (v8) / MDX (v4) models:** `1–2048` vertices, `>= 1` frame, declared skin height `<= 480`.
@@ -148,7 +148,7 @@ KPX supports client-side material sidecars placed directly next to world texture
   - On `SURF_WARP` water textures: adding `normal texture` activates dual-layer Toksvig-filtered ripples with Schlick Fresnel reflections and GGX highlights, tuned via `ripple tiling` (`u1, u2`, e.g. `1.2, 2.1`) and `ripple scroll` (`u1, v1[, u2, v2]`, e.g. `0.025, 0.012, -0.016, 0.022`).
 - **Practical authoring traps & release packing:**
   - **Override `env = engine` on custom themes & rippled water:** Leaving `env` at default `engine` reflects Kingpin's stock warm-brown interior sphere map (`textures/reflmap.tga`), which tints cool/sci-fi/night walls and water warm brown. Always set **`env = env/<sky>winrefl.tga`** to match the map's skybox palette.
-  - **Avoid pinpoint plastic hotspots on walls & milky glare on see-through glass:** Keep matte/satin wall `roughness` around `0.48–0.58` and `relief specular` moderate (`0.45–0.75`), and avoid placing bright point `light` entities tight against normal-mapped wall faces. On translucent see-through glass near bright lights (e.g. transit tubes or display windows), keep the base texture dark and desaturated with low `env strength` (`0.12–0.18`) so reflections never turn opaque and obscure moving details behind the glass.
+  - **Avoid pinpoint plastic hotspots on walls/floors & milky glare on see-through glass:** Keep matte/satin wall `roughness` around `0.48–0.58` and `relief specular` moderate (`0.45–0.75`), and keep satin floor `roughness` around `0.60–0.65` with low `relief specular` (`~0.20`) and `env strength` (`~0.08`) — never float bright point `light` entities tight against normal-mapped wall faces or directly above satin floors (which creates unexplained bright white specular dots in KPX). On translucent see-through glass near bright lights (e.g. transit tubes or display windows), keep the base texture dark and desaturated with low `env strength` (`0.12–0.18`) so reflections never turn opaque and obscure moving details behind the glass.
   - **Explicit ZIP packing:** Standard BSP scanners only discover textures referenced in the `.bsp`. Always explicitly pack `textures/<dir>/*.tga.props`, `textures/<dir>/*_n.png`, and `env/<sky>winrefl.tga` into release ZIPs (while excluding compiler-only `.wal_json` files).
 
 ---

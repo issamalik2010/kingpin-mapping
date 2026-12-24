@@ -1,6 +1,6 @@
 # Kingpin Mapping Skill
 
-An Agent Skill, standalone CLI toolkit, and Valve-220 prefab library for authoring, converting, compiling, lighting, and verifying **Kingpin: Life of Crime** levels (`.map` and `.bsp`) using **TrenchBroom**, **ericw-tools 2.0** (`qbsp`, `vis`, `light`, `bsputil`), stock Kingpin 1.21, MH Community Patch, and KPX.
+An Agent Skill, standalone CLI toolkit, and Valve-220 prefab library for authoring, converting, compiling, lighting, and verifying **Kingpin: Life of Crime** levels (`.map` and `.bsp`) using **TrenchBroom** or **Blender (`MapModelTools v0.2.0`)**, **ericw-tools 2.0** (`qbsp`, `vis`, `light`, `bsputil`), stock Kingpin 1.21, MH Community Patch, and KPX.
 
 ## Contents
 
@@ -19,7 +19,7 @@ An Agent Skill, standalone CLI toolkit, and Valve-220 prefab library for authori
   - [`kp_assets.py`](scripts/kp_assets.py) — Search stock/custom textures and sounds, and audit compiled BSP dependencies.
   - [`kp_release_prep.py`](scripts/kp_release_prep.py) — Build compliant `192x128` 8-bit voting `.pcx` thumbnails, `.wal_json` bounce sidecars, and `txt/<map>.txt` readmes.
   - [`kp_capture.py`](scripts/kp_capture.py) — Config-safe automated live screenshot QA runner for KPX/Kingpin (backs up and restores user configs automatically).
-- **Companion Blender & standalone converter:** [`the-boiler-room/mapmodeltools`](https://github.com/the-boiler-room/mapmodeltools) — Bidirectional Blender `3.6`–`4.3+` add-on and standalone Windows GUI/CLI toolkit (`.obj`, `.blend`, `.map`, `.bsp` in Valve-220 and Standard Q2 formats).
+- **Full native Blender level authoring & standalone converter:** [`the-boiler-room/mapmodeltools`](https://github.com/the-boiler-room/mapmodeltools) (`v0.2.0`) — Complete TrenchBroom-parity Kingpin/Q2 mapping inside Blender `3.6`–`4.3+` (entity, `worldspawn`, `ericw-tools`, 32-flag face & UV inspectors, parent-child multi-brush entities, overlays, leak loader, prefab stamping, and 1-click Compile & Play) plus standalone Windows GUI and CLI tools (`.obj`, `.blend`, `.map`, `.bsp` in Valve-220 and Standard Q2 formats).
 
 ## Installing the skill
 
