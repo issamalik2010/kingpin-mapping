@@ -1,6 +1,6 @@
 # Kingpin Mapping Skill
 
-An Agent Skill, standalone CLI toolkit, and Valve-220 prefab library for authoring, converting, compiling, lighting, and verifying **Kingpin: Life of Crime** levels (`.map` and `.bsp`) using **TrenchBroom** or **Blender (`MapModelTools v0.2.0`)**, **ericw-tools 2.0** (`qbsp`, `vis`, `light`, `bsputil`), stock Kingpin 1.21, MH Community Patch, and KPX.
+An Agent Skill, standalone CLI toolkit, and Valve-220 prefab library for authoring, converting, compiling, lighting, and verifying **Kingpin: Life of Crime** levels (`.map` and `.bsp`) — preferring **Blender (`MapModelTools v0.2.0`)** by default (with full **TrenchBroom** support when requested) — using **ericw-tools 2.0** (`qbsp`, `vis`, `light`, `bsputil`), stock Kingpin 1.21, MH Community Patch, and KPX.
 
 ## Contents
 

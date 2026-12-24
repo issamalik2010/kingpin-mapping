@@ -71,19 +71,21 @@ def _convert_tga_to_png(tga_path: Path, png_path: Path) -> bool:
 
 def _pitch_cmds(pitch: Optional[str]) -> List[str]:
     if not pitch:
-        return []
+        return ["centerview", "w5"]
     p = pitch.strip().lower()
+    if p == "lookup_slight":
+        return ["centerview", "w5", "+lookup", "w8", "-lookup", "w5"]
     if p == "lookup":
-        return ["+lookup", "w15", "-lookup", "w5"]
+        return ["centerview", "w5", "+lookup", "w15", "-lookup", "w5"]
     if p == "lookup_high":
-        return ["+lookup", "w30", "-lookup", "w5"]
+        return ["centerview", "w5", "+lookup", "w30", "-lookup", "w5"]
     if p == "lookdown_slight":
-        return ["+lookdown", "w8", "-lookdown", "w5"]
+        return ["centerview", "w5", "+lookdown", "w8", "-lookdown", "w5"]
     if p == "lookdown":
-        return ["+lookdown", "w15", "-lookdown", "w5"]
+        return ["centerview", "w5", "+lookdown", "w15", "-lookdown", "w5"]
     if p == "lookdown_deep":
-        return ["+lookdown", "w30", "-lookdown", "w5"]
-    return []
+        return ["centerview", "w5", "+lookdown", "w30", "-lookdown", "w5"]
+    return ["centerview", "w5"]
 
 
 def run_capture(args: argparse.Namespace) -> int:
@@ -150,9 +152,9 @@ def run_capture(args: argparse.Namespace) -> int:
         dm = int(shot.get("deathmatch", args.deathmatch))
         tp = int(shot.get("teamplay", args.teamplay))
         cfg_lines += [f"set deathmatch {dm}", f"set teamplay {tp}", f"map {tmp_map}"]
-        # Run noclip / pre_cmds right after map load (before settle waits) so elevated cameras don't fall!
+        # Run noclip / pre_cmds immediately after map load (before settle waits) so elevated cameras stay fixed!
         if args.noclip or shot.get("noclip"):
-            cfg_lines += ["w15", "noclip"]
+            cfg_lines += ["w5", "noclip"]
         for pcmd in shot.get("pre_cmds", []):
             cfg_lines += ["w15", str(pcmd)]
         # Wait for level & particle systems (steam/smoke/fire) to settle
